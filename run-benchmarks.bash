@@ -8,8 +8,8 @@
 
 export LC_ALL=C
 
-NUM_THREADS="$(nproc --ignore=1)" # Use N-1 threads
-#NUM_THREADS=1
+#NUM_THREADS="$(nproc --ignore=1)" # Use N-1 threads
+NUM_THREADS=1
 export NUM_THREADS
 
 # This should be an odd number for a simpler median.
