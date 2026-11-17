@@ -1,0 +1,390 @@
+
+# prng-dump.opts=
+#   GNU GIMPLE 16.2.1 20260810 -march=raptorlake -O3 -O3 -fno-openmp -fno-openacc 
+#   -fPIE -fcf-protection=none -fltrans
+
+# nproc=8
+# PRNG_DUMP_INFO_FILE=/run/user/1000/prng-dump-info.txt
+# PRNG_DUMP_CMDS_FILE=/run/user/1000/prng-dump-cmds.sh
+
+# (passed to parallel)
+# DRY_RUN=--dry-run
+# JOBS=--jobs=1
+
+# (passed to prng-dump)
+# SEED_TYPES=(random)
+
+# (passed to RNG_test)
+# TF=2
+# TE=0
+# TLMIN=256MB
+# TLMAX=512GB
+# MULTITHREADED=-multithreaded
+
+# Run each test with: seed=random, tf=2, tlmin=256MB, tlmax=512GB
+
+# Took 0:01.32
+
+# Good (seed random):
+aes_compress_r2_ctr2_128
+aes_compress_r3_ctr2_128
+aes_r2_ctr_128
+aes_r3_ctr_128
+clmulrand
+ettinger_mixer
+gjrand
+jsf32_2
+jsf32_3
+jsf64
+lea64
+lxm
+moremur
+msws32
+msws64
+mumx_ctr2
+mumx_mumx_rrxx_1
+mumx_mumx_x1
+mumx_mumx_x2
+mx3
+nasam
+pcg32
+pcg32_fast
+pcg64
+pcg64dxsm
+romu_duo
+romu_duo_jr
+romu_quad
+romu_quad32
+romu_trio
+romu_trio32
+rrma2xsm2xs
+rrmxmx
+rrxmrrxmsx_0
+seiran
+sfc32
+sfc64
+sha1_ctr_128
+sha256_ctr_128
+shioi
+splitmix32
+splitmix64
+squares32
+squares64
+staffordMix13
+stc_crand32
+stc_crand64
+std::philox4x32
+std::philox4x64
+std::ranlux24
+std::ranlux48
+wyrand
+xoroshiro1024plusplus
+xoroshiro1024starstar
+xoroshiro128aox
+xoroshiro128plusplus
+xoroshiro128starstar
+xoroshiro64starstar
+xoshiro128plusplus
+xoshiro128starstar
+xoshiro256plusplus
+xoshiro256starstar
+xoshiro512plusplus
+xoshiro512starstar
+xsm32
+xsm64
+xxh3_rrmxmx
+xxh64_avalanche
+
+# Failed (seed random):
+aes_r1_ctr_128
+biski64
+degski32
+degski64
+klimov_shamir_32
+lcg32
+lcg64
+lehmer64
+mcg128
+murmurhash3
+murmurhash3_32
+splitxix33
+std::default_random_engine
+std::knuth_b
+std::minstd_rand
+std::minstd_rand0
+std::mt19937
+std::mt19937_64
+std::ranlux24_base
+std::ranlux48_base
+ttwanghash64
+xxh32_avalanche
+xxh3_avalanche
+
+# Time taken for RNG_test to reach 512GB (only for good generators (seed random)):
+aes_compress_r2_ctr2_128  length=  512  gibibytes  (2^39  bytes),  time=  1028   seconds
+aes_compress_r3_ctr2_128  length=  512  gibibytes  (2^39  bytes),  time=  983    seconds
+aes_r2_ctr_128            length=  512  gibibytes  (2^39  bytes),  time=  996    seconds
+aes_r3_ctr_128            length=  512  gibibytes  (2^39  bytes),  time=  987    seconds
+clmulrand                 length=  512  gibibytes  (2^39  bytes),  time=  1000   seconds
+ettinger_mixer            length=  512  gibibytes  (2^39  bytes),  time=  993    seconds
+gjrand                    length=  512  gibibytes  (2^39  bytes),  time=  988    seconds
+jsf32_2                   length=  512  gibibytes  (2^39  bytes),  time=  1001   seconds
+jsf32_3                   length=  512  gibibytes  (2^39  bytes),  time=  1000   seconds
+jsf64                     length=  512  gibibytes  (2^39  bytes),  time=  980    seconds
+lea64                     length=  512  gibibytes  (2^39  bytes),  time=  1018   seconds
+lxm                       length=  512  gibibytes  (2^39  bytes),  time=  988    seconds
+moremur                   length=  512  gibibytes  (2^39  bytes),  time=  986    seconds
+msws32                    length=  512  gibibytes  (2^39  bytes),  time=  1016   seconds
+msws64                    length=  512  gibibytes  (2^39  bytes),  time=  990    seconds
+mumx_ctr2                 length=  512  gibibytes  (2^39  bytes),  time=  991    seconds
+mumx_mumx_rrxx_1          length=  512  gibibytes  (2^39  bytes),  time=  982    seconds
+mumx_mumx_x1              length=  512  gibibytes  (2^39  bytes),  time=  981    seconds
+mumx_mumx_x2              length=  512  gibibytes  (2^39  bytes),  time=  978    seconds
+mx3                       length=  512  gibibytes  (2^39  bytes),  time=  988    seconds
+nasam                     length=  512  gibibytes  (2^39  bytes),  time=  1006   seconds
+pcg32                     length=  512  gibibytes  (2^39  bytes),  time=  1016   seconds
+pcg32_fast                length=  512  gibibytes  (2^39  bytes),  time=  1006   seconds
+pcg64                     length=  512  gibibytes  (2^39  bytes),  time=  1020   seconds
+pcg64dxsm                 length=  512  gibibytes  (2^39  bytes),  time=  990    seconds
+romu_duo                  length=  512  gibibytes  (2^39  bytes),  time=  992    seconds
+romu_duo_jr               length=  512  gibibytes  (2^39  bytes),  time=  1006   seconds
+romu_quad                 length=  512  gibibytes  (2^39  bytes),  time=  977    seconds
+romu_quad32               length=  512  gibibytes  (2^39  bytes),  time=  1014   seconds
+romu_trio                 length=  512  gibibytes  (2^39  bytes),  time=  988    seconds
+romu_trio32               length=  512  gibibytes  (2^39  bytes),  time=  1028   seconds
+rrma2xsm2xs               length=  512  gibibytes  (2^39  bytes),  time=  1061   seconds
+rrmxmx                    length=  512  gibibytes  (2^39  bytes),  time=  1000   seconds
+rrxmrrxmsx_0              length=  512  gibibytes  (2^39  bytes),  time=  1010   seconds
+seiran                    length=  512  gibibytes  (2^39  bytes),  time=  986    seconds
+sfc32                     length=  512  gibibytes  (2^39  bytes),  time=  999    seconds
+sfc64                     length=  512  gibibytes  (2^39  bytes),  time=  993    seconds
+sha1_ctr_128              length=  512  gibibytes  (2^39  bytes),  time=  1005   seconds
+sha256_ctr_128            length=  512  gibibytes  (2^39  bytes),  time=  988    seconds
+shioi                     length=  512  gibibytes  (2^39  bytes),  time=  986    seconds
+splitmix32                length=  512  gibibytes  (2^39  bytes),  time=  1007   seconds
+splitmix64                length=  512  gibibytes  (2^39  bytes),  time=  990    seconds
+squares32                 length=  512  gibibytes  (2^39  bytes),  time=  1014   seconds
+squares64                 length=  512  gibibytes  (2^39  bytes),  time=  992    seconds
+staffordMix13             length=  512  gibibytes  (2^39  bytes),  time=  984    seconds
+stc_crand32               length=  512  gibibytes  (2^39  bytes),  time=  1002   seconds
+stc_crand64               length=  512  gibibytes  (2^39  bytes),  time=  1001   seconds
+std::philox4x32           length=  512  gibibytes  (2^39  bytes),  time=  1087   seconds
+std::philox4x64           length=  512  gibibytes  (2^39  bytes),  time=  993    seconds
+std::ranlux24             length=  512  gibibytes  (2^39  bytes),  time=  11811  seconds
+std::ranlux48             length=  512  gibibytes  (2^39  bytes),  time=  18163  seconds
+wyrand                    length=  512  gibibytes  (2^39  bytes),  time=  995    seconds
+xoroshiro1024plusplus     length=  512  gibibytes  (2^39  bytes),  time=  988    seconds
+xoroshiro1024starstar     length=  512  gibibytes  (2^39  bytes),  time=  1012   seconds
+xoroshiro128aox           length=  512  gibibytes  (2^39  bytes),  time=  983    seconds
+xoroshiro128plusplus      length=  512  gibibytes  (2^39  bytes),  time=  979    seconds
+xoroshiro128starstar      length=  512  gibibytes  (2^39  bytes),  time=  973    seconds
+xoroshiro64starstar       length=  512  gibibytes  (2^39  bytes),  time=  993    seconds
+xoshiro128plusplus        length=  512  gibibytes  (2^39  bytes),  time=  994    seconds
+xoshiro128starstar        length=  512  gibibytes  (2^39  bytes),  time=  992    seconds
+xoshiro256plusplus        length=  512  gibibytes  (2^39  bytes),  time=  991    seconds
+xoshiro256starstar        length=  512  gibibytes  (2^39  bytes),  time=  970    seconds
+xoshiro512plusplus        length=  512  gibibytes  (2^39  bytes),  time=  978    seconds
+xoshiro512starstar        length=  512  gibibytes  (2^39  bytes),  time=  963    seconds
+xsm32                     length=  512  gibibytes  (2^39  bytes),  time=  998    seconds
+xsm64                     length=  512  gibibytes  (2^39  bytes),  time=  976    seconds
+xxh3_rrmxmx               length=  512  gibibytes  (2^39  bytes),  time=  973    seconds
+xxh64_avalanche           length=  512  gibibytes  (2^39  bytes),  time=  970    seconds
+
+# Failure happened after this length (seed random):
+aes_r1_ctr_128              length=  256  mebibytes  (2^28  bytes),  time=  0.5   seconds
+biski64                     length=  64   gibibytes  (2^36  bytes),  time=  127   seconds
+degski32                    length=  256  mebibytes  (2^28  bytes),  time=  0.5   seconds
+degski64                    length=  64   gibibytes  (2^36  bytes),  time=  126   seconds
+klimov_shamir_32            length=  256  mebibytes  (2^28  bytes),  time=  0.6   seconds
+lcg32                       length=  64   gibibytes  (2^36  bytes),  time=  129   seconds
+lcg64                       length=  128  gibibytes  (2^37  bytes),  time=  259   seconds
+lehmer64                    length=  128  gibibytes  (2^37  bytes),  time=  256   seconds
+mcg128                      length=  128  gibibytes  (2^37  bytes),  time=  253   seconds
+murmurhash3                 length=  512  gibibytes  (2^39  bytes),  time=  999   seconds
+murmurhash3_32              length=  256  mebibytes  (2^28  bytes),  time=  0.6   seconds
+splitxix33                  length=  128  gibibytes  (2^37  bytes),  time=  249   seconds
+std::default_random_engine  length=  256  mebibytes  (2^28  bytes),  time=  1.0   seconds
+std::knuth_b                length=  512  mebibytes  (2^29  bytes),  time=  3.8   seconds
+std::minstd_rand            length=  256  mebibytes  (2^28  bytes),  time=  0.9   seconds
+std::minstd_rand0           length=  256  mebibytes  (2^28  bytes),  time=  0.9   seconds
+std::mt19937                length=  32   gibibytes  (2^35  bytes),  time=  65.7  seconds
+std::mt19937_64             length=  512  gibibytes  (2^39  bytes),  time=  1027  seconds
+std::ranlux24_base          length=  256  mebibytes  (2^28  bytes),  time=  1.1   seconds
+std::ranlux48_base          length=  256  mebibytes  (2^28  bytes),  time=  0.7   seconds
+ttwanghash64                length=  512  mebibytes  (2^29  bytes),  time=  1.6   seconds
+xxh32_avalanche             length=  256  mebibytes  (2^28  bytes),  time=  0.6   seconds
+xxh3_avalanche              length=  256  mebibytes  (2^28  bytes),  time=  0.5   seconds
+
+
+# Performance all:
+aes_r2_ctr_128              72.09  GiB/s
+aes_r1_ctr_128              57.47  GiB/s
+aes_r3_ctr_128              51.98  GiB/s
+aes_compress_r2_ctr2_128    50.73  GiB/s
+aes_compress_r3_ctr2_128    40.63  GiB/s
+clmulrand                   27.40  GiB/s
+wyrand                      22.19  GiB/s
+mumx_ctr2                   19.19  GiB/s
+xxh3_avalanche              17.65  GiB/s
+biski64                     16.69  GiB/s
+romu_duo_jr                 15.46  GiB/s
+romu_trio                   14.57  GiB/s
+mumx_mumx_x1                14.47  GiB/s
+moremur                     12.86  GiB/s
+splitmix64                  12.84  GiB/s
+splitxix33                  12.73  GiB/s
+sfc64                       12.73  GiB/s
+degski64                    12.67  GiB/s
+murmurhash3                 12.66  GiB/s
+stc_crand64                 12.65  GiB/s
+lea64                       12.61  GiB/s
+staffordMix13               12.60  GiB/s
+xxh64_avalanche             12.59  GiB/s
+ettinger_mixer              12.13  GiB/s
+romu_quad                   11.59  GiB/s
+xxh3_rrmxmx                 10.94  GiB/s
+xoshiro256starstar          10.87  GiB/s
+romu_duo                    10.84  GiB/s
+mumx_mumx_x2                10.68  GiB/s
+xoroshiro128starstar        10.33  GiB/s
+xoshiro256plusplus          10.33  GiB/s
+xoroshiro128plusplus        10.31  GiB/s
+mumx_mumx_rrxx_1            10.29  GiB/s
+jsf64                       10.10  GiB/s
+xoshiro512starstar          10.08  GiB/s
+mx3                         9.93   GiB/s
+xoroshiro1024starstar       9.91   GiB/s
+xoroshiro1024plusplus       9.73   GiB/s
+shioi                       9.68   GiB/s
+ttwanghash64                9.49   GiB/s
+xoshiro512plusplus          9.48   GiB/s
+rrmxmx                      9.31   GiB/s
+seiran                      9.23   GiB/s
+xoroshiro128aox             9.15   GiB/s
+xnasam                      8.42   GiB/s
+rrxmrrxmsx_0                8.22   GiB/s
+xsm64                       7.84   GiB/s
+lehmer64                    7.83   GiB/s
+xnasamx                     7.78   GiB/s
+squares64                   7.73   GiB/s
+msws64                      7.67   GiB/s
+pcg64dxsm                   7.63   GiB/s
+gjrand                      7.23   GiB/s
+splitmix32                  7.10   GiB/s
+nasam                       7.08   GiB/s
+nasam_not                   7.07   GiB/s
+std::mt19937_64             7.06   GiB/s
+lxm                         6.80   GiB/s
+sha1_ctr_128                6.65   GiB/s
+sha256_ctr_128              6.59   GiB/s
+pcg64                       6.52   GiB/s
+lcg64                       6.48   GiB/s
+romu_trio32                 6.37   GiB/s
+murmurhash3_32              6.36   GiB/s
+xxh32_avalanche             6.36   GiB/s
+sfc32                       6.31   GiB/s
+mcg128                      6.30   GiB/s
+degski32                    6.29   GiB/s
+stc_crand32                 6.01   GiB/s
+romu_quad32                 5.80   GiB/s
+jsf32_2                     5.63   GiB/s
+xoshiro128starstar          5.51   GiB/s
+xoshiro128plusplus          5.17   GiB/s
+jsf32_3                     5.08   GiB/s
+xoroshiro64starstar         5.00   GiB/s
+pcg32_fast                  4.86   GiB/s
+squares32                   4.81   GiB/s
+pcg32                       4.53   GiB/s
+klimov_shamir_32            3.99   GiB/s
+msws32                      3.94   GiB/s
+std::philox4x64             3.52   GiB/s
+xsm32                       3.44   GiB/s
+lcg32                       3.20   GiB/s
+std::mt19937                3.18   GiB/s
+std::philox4x32             2.35   GiB/s
+rrma2xsm2xs                 2.26   GiB/s
+std::ranlux48_base          1.79   GiB/s
+std::minstd_rand0           1.32   GiB/s
+std::minstd_rand            1.31   GiB/s
+std::default_random_engine  1.28   GiB/s
+std::ranlux24_base          0.75   GiB/s
+std::knuth_b                0.48   GiB/s
+std::ranlux24               0.08   GiB/s
+std::ranlux48               0.05   GiB/s
+
+q1    mean   median  q3     iqr
+5.67  10.82  7.83    12.00  6.32
+
+# Performance good (seed random):
+aes_r2_ctr_128            72.09  GiB/s
+aes_r3_ctr_128            51.98  GiB/s
+aes_compress_r2_ctr2_128  50.73  GiB/s
+aes_compress_r3_ctr2_128  40.63  GiB/s
+clmulrand                 27.40  GiB/s
+wyrand                    22.19  GiB/s
+mumx_ctr2                 19.19  GiB/s
+romu_duo_jr               15.46  GiB/s
+romu_trio                 14.57  GiB/s
+mumx_mumx_x1              14.47  GiB/s
+moremur                   12.86  GiB/s
+splitmix64                12.84  GiB/s
+sfc64                     12.73  GiB/s
+stc_crand64               12.65  GiB/s
+lea64                     12.61  GiB/s
+staffordMix13             12.60  GiB/s
+xxh64_avalanche           12.59  GiB/s
+ettinger_mixer            12.13  GiB/s
+romu_quad                 11.59  GiB/s
+xxh3_rrmxmx               10.94  GiB/s
+xoshiro256starstar        10.87  GiB/s
+romu_duo                  10.84  GiB/s
+mumx_mumx_x2              10.68  GiB/s
+xoroshiro128starstar      10.33  GiB/s
+xoshiro256plusplus        10.33  GiB/s
+xoroshiro128plusplus      10.31  GiB/s
+mumx_mumx_rrxx_1          10.29  GiB/s
+jsf64                     10.10  GiB/s
+xoshiro512starstar        10.08  GiB/s
+mx3                       9.93   GiB/s
+xoroshiro1024starstar     9.91   GiB/s
+xoroshiro1024plusplus     9.73   GiB/s
+shioi                     9.68   GiB/s
+xoshiro512plusplus        9.48   GiB/s
+rrmxmx                    9.31   GiB/s
+seiran                    9.23   GiB/s
+xoroshiro128aox           9.15   GiB/s
+rrxmrrxmsx_0              8.22   GiB/s
+xsm64                     7.84   GiB/s
+squares64                 7.73   GiB/s
+msws64                    7.67   GiB/s
+pcg64dxsm                 7.63   GiB/s
+gjrand                    7.23   GiB/s
+splitmix32                7.10   GiB/s
+nasam                     7.08   GiB/s
+lxm                       6.80   GiB/s
+sha1_ctr_128              6.65   GiB/s
+sha256_ctr_128            6.59   GiB/s
+pcg64                     6.52   GiB/s
+romu_trio32               6.37   GiB/s
+sfc32                     6.31   GiB/s
+stc_crand32               6.01   GiB/s
+romu_quad32               5.80   GiB/s
+jsf32_2                   5.63   GiB/s
+xoshiro128starstar        5.51   GiB/s
+xoshiro128plusplus        5.17   GiB/s
+jsf32_3                   5.08   GiB/s
+xoroshiro64starstar       5.00   GiB/s
+pcg32_fast                4.86   GiB/s
+squares32                 4.81   GiB/s
+pcg32                     4.53   GiB/s
+msws32                    3.94   GiB/s
+std::philox4x64           3.52   GiB/s
+xsm32                     3.44   GiB/s
+std::philox4x32           2.35   GiB/s
+rrma2xsm2xs               2.26   GiB/s
+std::ranlux24             0.08   GiB/s
+std::ranlux48             0.05   GiB/s
+
+q1    mean   median  q3     iqr
+6.24  11.62  9.40    12.25  6.01
+
