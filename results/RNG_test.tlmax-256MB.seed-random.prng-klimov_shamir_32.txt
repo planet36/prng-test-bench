@@ -5,10 +5,10 @@ test set = core, folding = standard (32 bit)
 rng=RNG_stdin32, seed=unknown
 length= 256 mebibytes (2^28 bytes), time= 0.8 seconds
   Test Name                         Raw       Processed     Evaluation
-  TMFn(2+1):wl                      R=+238.5  p~=   1e-136    FAIL !!!!!     
-  TMFn(2+2):wl                      R=+361.0  p~=   3e-210    FAIL !!!!!!    
-  TMFn(2+3):wl                      R=+176.2  p~=   5e-99     FAIL !!!!!     
-  [Low8/32]TMFn(2+0):wl             R=+357.3  p~=   5e-208    FAIL !!!!!!    
-  [Low8/32]TMFn(2+1):wl             R=+173.2  p~=   3e-97     FAIL !!!!!     
+  TMFn(2+1):wl                      R=+239.4  p~=   5e-137    FAIL !!!!!     
+  TMFn(2+2):wl                      R=+361.2  p~=   2e-210    FAIL !!!!!!    
+  TMFn(2+3):wl                      R=+174.2  p~=   8e-98     FAIL !!!!!     
+  [Low8/32]TMFn(2+0):wl             R=+360.8  p~=   3e-210    FAIL !!!!!!    
+  [Low8/32]TMFn(2+1):wl             R=+166.8  p~=   2e-93     FAIL !!!!!     
   ...and 163 test result(s) without anomalies
 

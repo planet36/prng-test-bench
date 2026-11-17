@@ -5,7 +5,7 @@ test set = core, folding = standard (32 bit)
 rng=RNG_stdin32, seed=unknown
 length= 256 mebibytes (2^28 bytes), time= 0.8 seconds
   Test Name                         Raw       Processed     Evaluation
-  Gap-16:A                          R= +19.3  p =  4.4e-15    FAIL !         
-  Gap-16:B                          R= +11.2  p =  4.1e-9    VERY SUSPICIOUS 
+  Gap-16:A                          R= +20.2  p =  7.6e-16    FAIL !         
+  Gap-16:B                          R= +12.0  p =  9.5e-10   VERY SUSPICIOUS 
   ...and 166 test result(s) without anomalies
 

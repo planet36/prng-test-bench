@@ -27,6 +27,7 @@ murmurhash3
 murmurhash3_32
 mx3
 nasam
+nasam_not
 pcg32
 pcg32_fast
 pcg64
@@ -54,6 +55,7 @@ squares64
 staffordMix13
 stc_crand32
 stc_crand64
+std::knuth_b
 std::mt19937
 std::mt19937_64
 std::philox4x32
@@ -62,6 +64,8 @@ std::ranlux24
 std::ranlux48
 ttwanghash64
 wyrand
+xnasam
+xnasamx
 xoroshiro1024plusplus
 xoroshiro1024starstar
 xoroshiro128aox

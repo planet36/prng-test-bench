@@ -27,6 +27,7 @@ RNG_test.tlmax-256MB.seed-default.prng-murmurhash3.txt
 RNG_test.tlmax-256MB.seed-default.prng-murmurhash3_32.txt
 RNG_test.tlmax-256MB.seed-default.prng-mx3.txt
 RNG_test.tlmax-256MB.seed-default.prng-nasam.txt
+RNG_test.tlmax-256MB.seed-default.prng-nasam_not.txt
 RNG_test.tlmax-256MB.seed-default.prng-pcg32.txt
 RNG_test.tlmax-256MB.seed-default.prng-pcg32_fast.txt
 RNG_test.tlmax-256MB.seed-default.prng-pcg64.txt
@@ -63,6 +64,8 @@ RNG_test.tlmax-256MB.seed-default.prng-std::ranlux24.txt
 RNG_test.tlmax-256MB.seed-default.prng-std::ranlux48.txt
 RNG_test.tlmax-256MB.seed-default.prng-ttwanghash64.txt
 RNG_test.tlmax-256MB.seed-default.prng-wyrand.txt
+RNG_test.tlmax-256MB.seed-default.prng-xnasam.txt
+RNG_test.tlmax-256MB.seed-default.prng-xnasamx.txt
 RNG_test.tlmax-256MB.seed-default.prng-xoroshiro1024plusplus.txt
 RNG_test.tlmax-256MB.seed-default.prng-xoroshiro1024starstar.txt
 RNG_test.tlmax-256MB.seed-default.prng-xoroshiro128aox.txt

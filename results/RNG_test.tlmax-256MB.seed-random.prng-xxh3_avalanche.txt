@@ -3,11 +3,9 @@ RNG = RNG_stdin64, seed = unknown
 test set = core, folding = standard (64 bit)
 
 rng=RNG_stdin64, seed=unknown
-length= 256 mebibytes (2^28 bytes), time= 0.5 seconds
+length= 256 mebibytes (2^28 bytes), time= 0.6 seconds
   Test Name                         Raw       Processed     Evaluation
-  Gap-16:A                          R= +34.8  p =  1.9e-27    FAIL !!        
-  Gap-16:B                          R= +21.7  p =  1.2e-17    FAIL !         
-  [Low4/64]DC6-9x1Bytes-1           R=  +6.1  p =  3.0e-3   unusual          
-  [Low1/64]mod3n(5):(0,9-6)         R= +18.9  p =  2.6e-7   suspicious       
-  ...and 209 test result(s) without anomalies
+  Gap-16:A                          R= +35.6  p =  4.5e-28    FAIL !!!       
+  Gap-16:B                          R= +22.1  p =  5.3e-18    FAIL !         
+  ...and 211 test result(s) without anomalies
 
