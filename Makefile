@@ -80,7 +80,7 @@ prng-%-benchmark: LDLIBS += -lbenchmark
 benchmark: $(BINS) | $(OUTPUT_DIR)
 	bash run-benchmarks.bash
 
-# This takes about 4 minutes.
+# This takes about 13.7 minutes.
 short-test: prng-dump benchmark | $(OUTPUT_DIR)
 	bash test-prng-dump.bash -j $(J_SHORT) -f $(TF_SHORT) -m $(TLMAX_SHORT) \
 		-s default -s pattern -s random -s zero \

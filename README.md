@@ -36,7 +36,7 @@ Run `make benchmark` to run only the benchmarks.
 
 Run `make short-test` to test every PRNG to 256MB with each seed type (`default`, `pattern`, `random`, and `zero`).
 - It runs `make benchmark` first.
-- It takes about 4 minutes to finish.
+- It takes about 13.7 minutes to finish.
 - The PractRand output goes to `results/prng-results.tlmax-256MB.summary.txt`, so that part prints nothing while it runs.
 
 ### Long test
