@@ -113,27 +113,12 @@ and wrap the PRNG's own header in that guard too (with a `#warning` in the `#els
 build on a CPU target that lacks the instruction set.  The Makefile builds with `-march=native`,
 so which guarded PRNGs exist depends on the CPU of the machine that builds them.
 
-**Benchmarks.**  `prng-benchmark.hpp` holds what the two benchmark programs share.  Its
-`make_random_seeded<URBG>()` seeds a `std` engine with `random_device_seeded` and one of the
-repo's PRNGs (detected by `my_urbg`) with its default constructor, so one benchmark function
-serves both.  `get_num_threads()` in `get_num_threads.hpp` reads `NUM_THREADS`, where 0 means
-every hardware thread.  A benchmark program run without `NUM_THREADS` set uses one thread.
-
 **Seed types.**  The two `make_seeded` overloads in `prng-dump.cpp` turn a seed type into a
 seeded PRNG.  They tell the repo's own PRNGs from `std` engines with the `my_urbg` concept in
 `urbg_base_class.hpp`.  For `std` engines, seeding goes through the seed sequences in
 `seed_seq.hpp` (`fill_seed_seq`, `random_device_seeded`).  For the repo's own PRNGs, `pattern`
 and `zero` pass byte arrays, while `default` and `random` both use the default constructor.
 `test-prng-dump.bash` therefore diffs the default and random pass/fail lists as a sanity check.
-
-**Results pipeline.**  `test-prng-dump.bash` generates one
-`prng-dump | RNG_test > results/RNG_test.tlmax-X.seed-Y.prng-NAME.txt` command per PRNG and
-runs them with GNU parallel.  A run fails if its output contains `FAIL`.  The good and failed
-file names go to `prng-results.*.files.{good,failed}.txt`, and the PRNG names go to
-`prng-results.*.names.{good,failed}.txt`.  A file with no `length=` line (an empty or cut-off
-run) is in neither list, and the script warns about it.  Each PRNG's test length and result
-are joined with `prng-next-benchmark.txt` and converted by `results/parse-prng-results.jq` into
-`prng-results.*.json`, which `results/plot-results.py` plots.
 
 ## Conventions
 
