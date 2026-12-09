@@ -24,8 +24,7 @@ Only g++ is supported (clang++ is not).  The benchmark programs link with `-lben
   writes `results/PROGRAM.json` (raw) and `results/PROGRAM.txt` (`name value unit`, from
   `results/filter-benchmark-results.jq`).  `prng-next-benchmark` reports GiB/s per thread,
   and `prng-construct-benchmark` reports ns per construction.  The script sets `NUM_THREADS`
-  to one less than `nproc`, and `BENCHMARK_REPS` (default 5) sets the repetitions whose
-  median is reported.
+  to 1, and `BENCHMARK_REPS` (default 5) sets the repetitions whose median is reported.
 - `make short-test` runs `make benchmark`, then PractRand to 256MB for all four seed types
   (about 13.7 minutes in all).  The PractRand output goes to
   `results/prng-results.tlmax-256MB.summary.txt`, so that part prints nothing while it runs.

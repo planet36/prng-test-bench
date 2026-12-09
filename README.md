@@ -28,7 +28,7 @@ Run `make benchmark` to run only the benchmarks.
 - It runs `run-benchmarks.bash`, which runs each `*-benchmark` program.
 - `prng-next-benchmark` measures how fast each PRNG generates values (GiB/s per thread).
 - `prng-construct-benchmark` measures how long it takes to construct a randomly seeded PRNG.
-- Each benchmark runs on one fewer thread than `nproc` reports, and the script ignores any `NUM_THREADS` you set.
+- Each benchmark runs on one thread, and the script ignores any `NUM_THREADS` you set.
 - Results are saved as `results/PROGRAM.json` and `results/PROGRAM.txt`, where `PROGRAM` is the name of the benchmark program.
 - Set `BENCHMARK_REPS` to change the number of repetitions (default 5), whose median is reported.
 
