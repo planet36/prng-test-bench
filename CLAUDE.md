@@ -125,7 +125,7 @@ and `zero` pass byte arrays, while `default` and `random` both use the default c
 @COMMENT-STYLE.md
 
 - Code files carry `SPDX-FileCopyrightText` / `SPDX-License-Identifier` headers.  A new file
-  takes MPL-2.0, and a header adapted from upstream keeps upstream's license.
+  takes MPL-2.0, and a header copied from upstream keeps upstream's license.
 - Brace the body of every `for`, `if`, `while`, and `else`, even a single statement, with each
   brace on its own line.  This holds inside multi-line macros too.  `.clang-tidy` disables the
   braces checks, so lint does not catch a missing brace.
