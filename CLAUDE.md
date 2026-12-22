@@ -84,18 +84,20 @@ are shared building blocks.  Several are synced from the author's other repos.
 **Warm-ups.**  Some `init()` functions discard their first outputs, because with the zero
 seed those outputs have mostly zero bits.  For several PRNGs, the zero seed failed PractRand
 immediately without the warm-up.  The xoshiro and xoroshiro families never leave an all-zero
-state, so their `init()` first replaces it with 1, 2, 3, and so on.
+state, so their `init()` first replaces it with 1, 2, 3, and so on.  The mrsf family never
+leaves it either, and its `init()` replaces it with all bits set, as upstream's `seed` does.
 
 `warmup-survey` starts each such PRNG from the state `init()` has before the warm-up and
 reports how many outputs to discard before they look filled, followed by the per-call
 percentages behind each count.  Its list in `main()` must start each PRNG from zeros
-(`zero_start`) or from 1, 2, 3, and so on (`iota_start`), matching its `init()`.
+(`zero_start`), from 1, 2, 3, and so on (`iota_start`), or from all bits set (`ones_start`),
+matching its `init()`.
 
 The counts (`num_warmup_discards`) are set by hand and roughly match the survey's popcount
 column.  The exceptions keep upstream's counts.  `biski64` keeps the 16 from upstream's
-`biski64_warmup`, and `mrc32` and `mrc64` keep the 7 and 6 from upstream's `seed`.
-The survey does not read the counts, so when a warm-up or a zero-seed fix-up changes, rerun it
-and update the count by hand.
+`biski64_warmup`.  From upstream's `seed`, `mrc32` keeps 7, `mrc64` keeps 6, and `mrsf32` and
+`mrsf64` keep 8.  The survey does not read the counts, so when a warm-up or a zero-seed fix-up
+changes, rerun it and update the count by hand.
 
 **Registration has five places that must stay in sync.**  Adding a PRNG takes these steps.
 

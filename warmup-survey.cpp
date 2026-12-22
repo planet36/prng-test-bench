@@ -80,6 +80,21 @@ struct iota_start : G
     }
 };
 
+/// A PRNG whose state can be reset to all bits set, without a warm-up
+template <typename G>
+struct ones_start : G
+{
+    using state_type = G::state_type;
+
+    ones_start() : G(state_type{}) {}
+
+    /// Set the state to what init has before its warm-up when it replaces an all-zero seed
+    void reset_state()
+    {
+        this->s.fill(std::numeric_limits<typename state_type::value_type>::max());
+    }
+};
+
 /// One value per call
 using series = std::array<double, max_calls>;
 
@@ -195,7 +210,8 @@ print_summary(const std::vector<survey_result>& results)
     std::println("  popcount  at least {:.0f}% of its bits are set", threshold * 100);
     std::println("  delta     at least {:.0f}% of its bits differ from the output before it",
                  threshold * 100);
-    std::println("The start state is all zeros (zero) or 1, 2, 3, ... (iota).\n");
+    std::println("The start state is all zeros (zero), 1, 2, 3, ... (iota), or all bits set");
+    std::println("(ones).\n");
 
     std::println("{:<22}  {:<5}  {:>8}  {:>5}", "PRNG", "start", "popcount", "delta");
     std::println("{:-<22}  {:-<5}  {:->8}  {:->5}", "", "", "", "");
@@ -254,6 +270,8 @@ int main()
         survey<zero_start<klimov_shamir_32>>("klimov_shamir_32", "zero"),
         survey<zero_start<mrc32>>("mrc32", "zero"),
         survey<zero_start<mrc64>>("mrc64", "zero"),
+        survey<ones_start<mrsf32>>("mrsf32", "ones"),
+        survey<ones_start<mrsf64>>("mrsf64", "ones"),
     };
 
     print_summary(results);

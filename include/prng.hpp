@@ -25,6 +25,7 @@
 #include "mcg.hpp"
 #include "moremur.hpp"
 #include "mrc.hpp"
+#include "mrsf.hpp"
 #include "msws.hpp"
 #include "mumx_ctr2.hpp"
 #include "mumx_mumx_rrxx_1.hpp"
@@ -153,6 +154,8 @@ const std::map<std::string, prng_info_t> prng_name_to_info{
     CREATE_PRNG_INFO_MAP_ENTRY(moremur                  ),
     CREATE_PRNG_INFO_MAP_ENTRY(mrc32                    ),
     CREATE_PRNG_INFO_MAP_ENTRY(mrc64                    ),
+    CREATE_PRNG_INFO_MAP_ENTRY(mrsf32                   ),
+    CREATE_PRNG_INFO_MAP_ENTRY(mrsf64                   ),
     CREATE_PRNG_INFO_MAP_ENTRY(msws32                   ),
     CREATE_PRNG_INFO_MAP_ENTRY(msws64                   ),
     CREATE_PRNG_INFO_MAP_ENTRY(mumx_ctr2                ),
