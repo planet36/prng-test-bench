@@ -47,6 +47,8 @@ struct zero_start : G
 
     zero_start() : G(state_type{}) {}
 
+    static constexpr std::string_view start_name = "zero";
+
     /// Set the state to what init has before its warm-up when it keeps an all-zero seed
     void reset_state()
     {
@@ -65,6 +67,8 @@ struct iota_start : G
     using state_type = G::state_type;
 
     iota_start() : G(state_type{}) {}
+
+    static constexpr std::string_view start_name = "iota";
 
     /// Set the state to what init has before its warm-up when it replaces an all-zero seed
     void reset_state()
@@ -87,6 +91,8 @@ struct ones_start : G
     using state_type = G::state_type;
 
     ones_start() : G(state_type{}) {}
+
+    static constexpr std::string_view start_name = "ones";
 
     /// Set the state to what init has before its warm-up when it replaces an all-zero seed
     void reset_state()
@@ -135,7 +141,7 @@ struct survey_result
 /// Run \a Start from its reset state and measure its first \c max_calls outputs
 template <typename Start>
 [[nodiscard]] survey_result
-survey(std::string_view name, std::string_view start_name)
+survey(std::string_view name)
 {
     Start g;
     g.reset_state();
@@ -146,7 +152,7 @@ survey(std::string_view name, std::string_view start_name)
     static_assert(bits == std::numeric_limits<typename Start::result_type>::digits);
     static_assert(bits <= std::numeric_limits<uint64_t>::digits);
 
-    survey_result r{.name = name, .start_name = start_name};
+    survey_result r{.name = name, .start_name = Start::start_name};
     uint64_t previous = 0;
     for (int k = 0; k < max_calls; ++k)
     {
@@ -253,25 +259,25 @@ print_details(const std::vector<survey_result>& results)
 int main()
 {
     const std::vector<survey_result> results{
-        survey<iota_start<xoroshiro128aox>>("xoroshiro128aox", "iota"),
-        survey<iota_start<xoroshiro128plusplus>>("xoroshiro128plusplus", "iota"),
-        survey<iota_start<xoroshiro128starstar>>("xoroshiro128starstar", "iota"),
-        survey<iota_start<xoroshiro1024plusplus>>("xoroshiro1024plusplus", "iota"),
-        survey<iota_start<xoroshiro1024starstar>>("xoroshiro1024starstar", "iota"),
-        survey<iota_start<xoshiro128plusplus>>("xoshiro128plusplus", "iota"),
-        survey<iota_start<xoshiro128starstar>>("xoshiro128starstar", "iota"),
-        survey<iota_start<xoshiro256plusplus>>("xoshiro256plusplus", "iota"),
-        survey<iota_start<xoshiro256starstar>>("xoshiro256starstar", "iota"),
-        survey<iota_start<xoshiro512plusplus>>("xoshiro512plusplus", "iota"),
-        survey<iota_start<xoshiro512starstar>>("xoshiro512starstar", "iota"),
-        survey<zero_start<sfc32>>("sfc32", "zero"),
-        survey<zero_start<sfc64>>("sfc64", "zero"),
-        survey<zero_start<biski64>>("biski64", "zero"),
-        survey<zero_start<klimov_shamir_32>>("klimov_shamir_32", "zero"),
-        survey<zero_start<mrc32>>("mrc32", "zero"),
-        survey<zero_start<mrc64>>("mrc64", "zero"),
-        survey<ones_start<mrsf32>>("mrsf32", "ones"),
-        survey<ones_start<mrsf64>>("mrsf64", "ones"),
+        survey<iota_start<xoroshiro128aox>>("xoroshiro128aox"),
+        survey<iota_start<xoroshiro128plusplus>>("xoroshiro128plusplus"),
+        survey<iota_start<xoroshiro128starstar>>("xoroshiro128starstar"),
+        survey<iota_start<xoroshiro1024plusplus>>("xoroshiro1024plusplus"),
+        survey<iota_start<xoroshiro1024starstar>>("xoroshiro1024starstar"),
+        survey<iota_start<xoshiro128plusplus>>("xoshiro128plusplus"),
+        survey<iota_start<xoshiro128starstar>>("xoshiro128starstar"),
+        survey<iota_start<xoshiro256plusplus>>("xoshiro256plusplus"),
+        survey<iota_start<xoshiro256starstar>>("xoshiro256starstar"),
+        survey<iota_start<xoshiro512plusplus>>("xoshiro512plusplus"),
+        survey<iota_start<xoshiro512starstar>>("xoshiro512starstar"),
+        survey<zero_start<sfc32>>("sfc32"),
+        survey<zero_start<sfc64>>("sfc64"),
+        survey<zero_start<biski64>>("biski64"),
+        survey<zero_start<klimov_shamir_32>>("klimov_shamir_32"),
+        survey<zero_start<mrc32>>("mrc32"),
+        survey<zero_start<mrc64>>("mrc64"),
+        survey<ones_start<mrsf32>>("mrsf32"),
+        survey<ones_start<mrsf64>>("mrsf64"),
     };
 
     print_summary(results);
