@@ -113,6 +113,21 @@ aes_r3_ctr_128::next()
     return aes_ctr_next<3>(s);
 }
 
+DEF_URBG_SUBCLASS(aes_r4_ctr_128, simd_arr_t<2>, __uint128_t)
+
+/// Prepare the initial state
+void
+aes_r4_ctr_128::init()
+{
+    aes_ctr_init(s);
+}
+
+aes_r4_ctr_128::result_type
+aes_r4_ctr_128::next()
+{
+    return aes_ctr_next<4>(s);
+}
+
 #else
 
 #warning "__AES__ not defined"

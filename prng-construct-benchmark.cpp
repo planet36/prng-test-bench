@@ -70,6 +70,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
     REGISTER_BENCHMARK_PRNG_CONSTRUCT(aes_compress_r3_ctr2_128 )
     REGISTER_BENCHMARK_PRNG_CONSTRUCT(aes_r2_ctr_128           )
     REGISTER_BENCHMARK_PRNG_CONSTRUCT(aes_r3_ctr_128           )
+    REGISTER_BENCHMARK_PRNG_CONSTRUCT(aes_r4_ctr_128           )
 #endif
     REGISTER_BENCHMARK_PRNG_CONSTRUCT(biski64                  )
 #if defined(__PCLMUL__)

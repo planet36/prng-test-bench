@@ -130,6 +130,7 @@ const std::map<std::string, prng_info_t> prng_name_to_info{
     CREATE_PRNG_INFO_MAP_ENTRY(aes_compress_r3_ctr2_128 ),
     CREATE_PRNG_INFO_MAP_ENTRY(aes_r2_ctr_128           ),
     CREATE_PRNG_INFO_MAP_ENTRY(aes_r3_ctr_128           ),
+    CREATE_PRNG_INFO_MAP_ENTRY(aes_r4_ctr_128           ),
 #endif
     CREATE_PRNG_INFO_MAP_ENTRY(biski64                  ),
 #if defined(__PCLMUL__)
