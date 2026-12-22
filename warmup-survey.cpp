@@ -14,6 +14,7 @@ outputs look filled.
 #include "prng.hpp"
 #include "uniform_bits.hpp"
 
+#include <algorithm>
 #include <array>
 #include <bit>
 #include <cstddef>
@@ -223,24 +224,28 @@ print_summary(const std::vector<survey_result>& results)
     constexpr std::string_view col_start = "start";
     constexpr std::string_view col_popcount = "popcount";
     constexpr std::string_view col_delta = "delta";
+    constexpr std::string_view col_max = "max";
 
-    std::println("{:<{}}  {:<{}}  {:>{}}  {:>{}}",
+    std::println("{:<{}}  {:<{}}  {:>{}}  {:>{}}  {:>{}}",
             "PRNG", longest_prng_name.size(),
             col_start, col_start.size(),
             col_popcount, col_popcount.size(),
-            col_delta, col_delta.size());
-    std::println("{:-<{}}  {:-<{}}  {:->{}}  {:->{}}",
+            col_delta, col_delta.size(),
+            col_max, col_max.size());
+    std::println("{:-<{}}  {:-<{}}  {:->{}}  {:->{}}  {:->{}}",
             "", longest_prng_name.size(),
             "", col_start.size(),
             "", col_popcount.size(),
-            "", col_delta.size());
+            "", col_delta.size(),
+            "", col_max.size());
     for (const auto& r : results)
     {
-        std::println("{:<{}}  {:<{}}  {:>{}}  {:>{}}",
+        std::println("{:<{}}  {:<{}}  {:>{}}  {:>{}}  {:>{}}",
                 r.name, longest_prng_name.size(),
                 r.start_name, col_start.size(),
                 format_count(r.popcount_discards), col_popcount.size(),
-                format_count(r.delta_discards), col_delta.size());
+                format_count(r.delta_discards), col_delta.size(),
+                format_count(std::max(r.popcount_discards, r.delta_discards)), col_max.size());
     }
 }
 
