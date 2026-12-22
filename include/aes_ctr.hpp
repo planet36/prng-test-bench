@@ -19,6 +19,7 @@
 #include "urbg_base_class.hpp"
 #include "wyprimes.hpp"
 
+#include <cstdint>
 #include <immintrin.h>
 
 #if !defined(__SIZEOF_INT128__)
