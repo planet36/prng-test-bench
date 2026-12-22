@@ -128,7 +128,6 @@ const std::map<std::string, prng_info_t> prng_name_to_info{
 #if defined(__AES__)
     CREATE_PRNG_INFO_MAP_ENTRY(aes_compress_r2_ctr2_128 ),
     CREATE_PRNG_INFO_MAP_ENTRY(aes_compress_r3_ctr2_128 ),
-    CREATE_PRNG_INFO_MAP_ENTRY(aes_r1_ctr_128           ),
     CREATE_PRNG_INFO_MAP_ENTRY(aes_r2_ctr_128           ),
     CREATE_PRNG_INFO_MAP_ENTRY(aes_r3_ctr_128           ),
 #endif
