@@ -15,7 +15,6 @@
 #if defined(__AES__)
 
 #include "mm_cast.hpp"
-#include "sha2.h"
 #include "simd_types.hpp"
 #include "urbg_base_class.hpp"
 #include "wyprimes.hpp"
@@ -30,6 +29,32 @@
 #error "Architecture not supported"
 #endif
 
+/// Adjust \a key so that its 64-bit lanes differ
+/**
+* The 64-bit lanes of the key must differ.
+* With a key of (K, K), if the counter
+* (A, B) gives the output (X, Y), then the counter (B, A) gives the output (Y, X).
+* \param key the key
+* \return the adjusted key
+*/
+[[nodiscard]] static inline auto
+rectify_key(__m128i key)
+{
+    // SHA-512 H0[1] and H0[0] (FIPS 180-4, section 5.3.5)
+    // most significant elem first
+    const auto key_mask = _mm_set_epi64x(static_cast<int64_t>(UINT64_C(0xbb67ae8584caa73b)),
+                                         static_cast<int64_t>(UINT64_C(0x6a09e667f3bcc908)));
+
+    const auto swapped = _mm_shuffle_epi32(key, _MM_SHUFFLE(1, 0, 3, 2));
+
+    // all ones if the lanes are equal, all zeros otherwise
+    const auto equal_mask = _mm_cmpeq_epi64(key, swapped);
+
+    key = _mm_xor_si128(key, _mm_and_si128(equal_mask, key_mask));
+
+    return key;
+}
+
 /// Prepare the initial state of an AES counter PRNG
 /**
 * The key s[1] is adjusted, if necessary, so that its 64-bit lanes differ.
@@ -37,18 +62,7 @@
 inline void
 aes_ctr_init(simd_arr_t<2>& s)
 {
-    // The 64-bit lanes of the key must differ.
-    // aes_ctr_next() uses the same key in every round.  With a key of (K, K), if the counter
-    // (A, B) gives the output (X, Y), then the counter (B, A) gives the output (Y, X).
-
-    // most significant elem first
-    const auto key_mask = _mm_set_epi64x(SHA_512_H0[1], SHA_512_H0[0]); // NOLINT(cppcoreguidelines-narrowing-conversions)
-
-    const auto swapped = _mm_shuffle_epi32(s[1], _MM_SHUFFLE(1, 0, 3, 2));
-    // all ones if the lanes are equal, all zeros otherwise
-    const auto equal_mask = _mm_cmpeq_epi64(s[1], swapped);
-
-    s[1] = _mm_xor_si128(s[1], _mm_and_si128(equal_mask, key_mask));
+    s[1] = rectify_key(s[1]);
 }
 
 /// Encrypt the counter s[0] with the key s[1] in \a Nr rounds of AES, and advance it
