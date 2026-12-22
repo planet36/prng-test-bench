@@ -217,6 +217,7 @@ print_summary(const std::vector<survey_result>& results)
     std::println("  popcount  at least {:.0f}% of its bits are set", threshold * 100);
     std::println("  delta     at least {:.0f}% of its bits differ from the output before it",
                  threshold * 100);
+    std::println("  max       the larger of the popcount and delta counts");
     std::println("The start state is all zeros (zero), 1, 2, 3, ... (iota), or all bits set");
     std::println("(ones).\n");
 
