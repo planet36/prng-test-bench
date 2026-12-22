@@ -259,6 +259,12 @@ print_details(const std::vector<survey_result>& results)
 int main()
 {
     const std::vector<survey_result> results{
+        survey<zero_start<biski64>>("biski64"),
+        survey<zero_start<klimov_shamir_32>>("klimov_shamir_32"),
+        survey<zero_start<mrc32>>("mrc32"),
+        survey<zero_start<mrc64>>("mrc64"),
+        survey<zero_start<sfc32>>("sfc32"),
+        survey<zero_start<sfc64>>("sfc64"),
         survey<iota_start<xoroshiro128aox>>("xoroshiro128aox"),
         survey<iota_start<xoroshiro128plusplus>>("xoroshiro128plusplus"),
         survey<iota_start<xoroshiro128starstar>>("xoroshiro128starstar"),
@@ -270,12 +276,6 @@ int main()
         survey<iota_start<xoshiro256starstar>>("xoshiro256starstar"),
         survey<iota_start<xoshiro512plusplus>>("xoshiro512plusplus"),
         survey<iota_start<xoshiro512starstar>>("xoshiro512starstar"),
-        survey<zero_start<sfc32>>("sfc32"),
-        survey<zero_start<sfc64>>("sfc64"),
-        survey<zero_start<biski64>>("biski64"),
-        survey<zero_start<klimov_shamir_32>>("klimov_shamir_32"),
-        survey<zero_start<mrc32>>("mrc32"),
-        survey<zero_start<mrc64>>("mrc64"),
         survey<ones_start<mrsf32>>("mrsf32"),
         survey<ones_start<mrsf64>>("mrsf64"),
     };
