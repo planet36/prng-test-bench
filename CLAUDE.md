@@ -92,7 +92,8 @@ percentages behind each count.  Its list in `main()` must start each PRNG from z
 (`zero_start`) or from 1, 2, 3, and so on (`iota_start`), matching its `init()`.
 
 The counts (`num_warmup_discards`) are set by hand and roughly match the survey's popcount
-column.  `biski64` is the exception, since it keeps the 16 from upstream's `biski64_warmup`.
+column.  The exceptions keep upstream's counts.  `biski64` keeps the 16 from upstream's
+`biski64_warmup`, and `mrc32` and `mrc64` keep the 7 and 6 from upstream's `seed`.
 The survey does not read the counts, so when a warm-up or a zero-seed fix-up changes, rerun it
 and update the count by hand.
 
