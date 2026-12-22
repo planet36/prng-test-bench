@@ -219,12 +219,28 @@ print_summary(const std::vector<survey_result>& results)
     std::println("The start state is all zeros (zero), 1, 2, 3, ... (iota), or all bits set");
     std::println("(ones).\n");
 
-    std::println("{:<22}  {:<5}  {:>8}  {:>5}", "PRNG", "start", "popcount", "delta");
-    std::println("{:-<22}  {:-<5}  {:->8}  {:->5}", "", "", "", "");
+    constexpr std::string_view longest_prng_name = "xoroshiro1024plusplus";
+    constexpr std::string_view col_start = "start";
+    constexpr std::string_view col_popcount = "popcount";
+    constexpr std::string_view col_delta = "delta";
+
+    std::println("{:<{}}  {:<{}}  {:>{}}  {:>{}}",
+            "PRNG", longest_prng_name.size(),
+            col_start, col_start.size(),
+            col_popcount, col_popcount.size(),
+            col_delta, col_delta.size());
+    std::println("{:-<{}}  {:-<{}}  {:->{}}  {:->{}}",
+            "", longest_prng_name.size(),
+            "", col_start.size(),
+            "", col_popcount.size(),
+            "", col_delta.size());
     for (const auto& r : results)
     {
-        std::println("{:<22}  {:<5}  {:>8}  {:>5}", r.name, r.start_name,
-                     format_count(r.popcount_discards), format_count(r.delta_discards));
+        std::println("{:<{}}  {:<{}}  {:>{}}  {:>{}}",
+                r.name, longest_prng_name.size(),
+                r.start_name, col_start.size(),
+                format_count(r.popcount_discards), col_popcount.size(),
+                format_count(r.delta_discards), col_delta.size());
     }
 }
 
