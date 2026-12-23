@@ -9,6 +9,9 @@ Survey the PRNGs that discard outputs in init ("warm-up").  Each PRNG starts fro
 init has before its warm-up, and the survey reports how many outputs it takes before the
 outputs look filled.
 
+When upstream's seeding code discards outputs, init uses upstream's count.  Otherwise, it uses
+the max column.
+
 */
 
 #include "prng.hpp"

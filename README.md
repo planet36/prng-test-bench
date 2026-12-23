@@ -70,6 +70,7 @@ Run `./warmup-survey` to survey the warm-ups.
 - Some PRNGs discard their first outputs in `init()` (a warm-up), because with the zero seed those outputs have mostly zero bits.
 - For several PRNGs, the zero seed failed PractRand right away without the warm-up.
 - For each PRNG with a warm-up, the survey starts from the state before the warm-up and reports how many outputs to discard before they look filled.
+- When upstream's seeding code discards outputs, `init()` uses upstream's count.  Otherwise, it uses the survey's max column.
 - The counts in `init()` (`num_warmup_discards`) are not read by the survey, so update them by hand after rerunning it.
 
 ## Adding a PRNG
