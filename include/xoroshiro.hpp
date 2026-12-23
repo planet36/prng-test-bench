@@ -71,10 +71,6 @@ xoroshiro64starstar::next()
 DEF_URBG_SUBCLASS(xoroshiro128plusplus, SINGLE_ARG(std::array<uint64_t, 2>), uint64_t)
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoroshiro128plusplus::init()
 {
@@ -86,7 +82,7 @@ xoroshiro128plusplus::init()
         }
     }
 
-    constexpr int num_warmup_discards = 3;
+    constexpr int num_warmup_discards = 4; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -121,10 +117,6 @@ xoroshiro128plusplus::next()
 DEF_URBG_SUBCLASS(xoroshiro128starstar, SINGLE_ARG(std::array<uint64_t, 2>), uint64_t)
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoroshiro128starstar::init()
 {
@@ -136,7 +128,7 @@ xoroshiro128starstar::init()
         }
     }
 
-    constexpr int num_warmup_discards = 4;
+    constexpr int num_warmup_discards = 4; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -194,10 +186,6 @@ public:
 static_assert(std::uniform_random_bit_generator<xoroshiro1024plusplus>);
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoroshiro1024plusplus::init()
 {
@@ -209,7 +197,7 @@ xoroshiro1024plusplus::init()
         }
     }
 
-    constexpr int num_warmup_discards = 8;
+    constexpr int num_warmup_discards = 9; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -269,10 +257,6 @@ public:
 static_assert(std::uniform_random_bit_generator<xoroshiro1024starstar>);
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoroshiro1024starstar::init()
 {
@@ -284,7 +268,7 @@ xoroshiro1024starstar::init()
         }
     }
 
-    constexpr int num_warmup_discards = 22;
+    constexpr int num_warmup_discards = 19; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();

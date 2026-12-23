@@ -41,7 +41,7 @@ mrsf32::init()
         s.fill(std::numeric_limits<result_type>::max());
     }
 
-    constexpr int num_warmup_discards = 8;
+    constexpr int num_warmup_discards = 8; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -81,7 +81,7 @@ mrsf64::init()
         s.fill(std::numeric_limits<result_type>::max());
     }
 
-    constexpr int num_warmup_discards = 8;
+    constexpr int num_warmup_discards = 8; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();

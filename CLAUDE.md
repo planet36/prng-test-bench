@@ -93,11 +93,18 @@ percentages behind each count.  Its list in `main()` must start each PRNG from z
 (`zero_start`), from 1, 2, 3, and so on (`iota_start`), or from all bits set (`ones_start`),
 matching its `init()`.
 
-The counts (`num_warmup_discards`) are set by hand and roughly match the survey's popcount
-column.  The exceptions keep upstream's counts.  `biski64` keeps the 16 from upstream's
-`biski64_warmup`.  From upstream's `seed`, `mrc32` keeps 7, `mrc64` keeps 6, and `mrsf32` and
-`mrsf64` keep 8.  The survey does not read the counts, so when a warm-up or a zero-seed fix-up
-changes, rerun it and update the count by hand.
+The counts (`num_warmup_discards`) are set by hand.  When upstream's seeding code discards
+outputs, use its count, even when the survey reports a different one.  Otherwise, use the
+survey's max column.  For a PRNG from PractRand, upstream is the user's fork
+(https://github.com/planet36/PractRand).  When a count comes from any other source, cite that
+source in a code comment.  These PRNGs use upstream's counts.
+
+- `biski64` uses the 16 from `biski64_warmup`.
+- `mrc32` uses 7, `mrc64` uses 6, `mrsf32` and `mrsf64` use 8, `sfc32` uses 12, and `sfc64` uses
+  8, all from PractRand's `seed`.
+
+The survey does not read the counts, so when a warm-up or a zero-seed fix-up changes, rerun it
+and update the count by hand.
 
 **Registration has five places that must stay in sync.**  Adding a PRNG takes these steps.
 

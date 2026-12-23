@@ -30,7 +30,7 @@ DEF_URBG_SUBCLASS(biski64, SINGLE_ARG(std::array<uint64_t, 3>), uint64_t)
 void
 biski64::init()
 {
-    constexpr int num_warmup_discards = 16;
+    constexpr int num_warmup_discards = 16; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next(); // Assumes this function advances the state

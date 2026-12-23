@@ -19,7 +19,7 @@ DEF_URBG_SUBCLASS(klimov_shamir_32, uint64_t, uint32_t)
 void
 klimov_shamir_32::init()
 {
-    constexpr int num_warmup_discards = 5;
+    constexpr int num_warmup_discards = 5; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next(); // Assumes this function advances the state

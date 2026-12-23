@@ -33,7 +33,7 @@ DEF_URBG_SUBCLASS(mrc32, SINGLE_ARG(std::array<uint32_t, 3>), uint32_t)
 void
 mrc32::init()
 {
-    constexpr int num_warmup_discards = 7;
+    constexpr int num_warmup_discards = 7; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -65,7 +65,7 @@ DEF_URBG_SUBCLASS(mrc64, SINGLE_ARG(std::array<uint64_t, 3>), uint64_t)
 void
 mrc64::init()
 {
-    constexpr int num_warmup_discards = 6;
+    constexpr int num_warmup_discards = 6; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();

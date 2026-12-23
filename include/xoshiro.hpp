@@ -31,10 +31,6 @@
 DEF_URBG_SUBCLASS(xoshiro128plusplus, SINGLE_ARG(std::array<uint32_t, 4>), uint32_t)
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoshiro128plusplus::init()
 {
@@ -46,7 +42,7 @@ xoshiro128plusplus::init()
         }
     }
 
-    constexpr int num_warmup_discards = 4;
+    constexpr int num_warmup_discards = 5; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -86,10 +82,6 @@ xoshiro128plusplus::next()
 DEF_URBG_SUBCLASS(xoshiro128starstar, SINGLE_ARG(std::array<uint32_t, 4>), uint32_t)
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoshiro128starstar::init()
 {
@@ -101,7 +93,7 @@ xoshiro128starstar::init()
         }
     }
 
-    constexpr int num_warmup_discards = 4;
+    constexpr int num_warmup_discards = 5; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -139,10 +131,6 @@ xoshiro128starstar::next()
 DEF_URBG_SUBCLASS(xoshiro256plusplus, SINGLE_ARG(std::array<uint64_t, 4>), uint64_t)
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoshiro256plusplus::init()
 {
@@ -154,7 +142,7 @@ xoshiro256plusplus::init()
         }
     }
 
-    constexpr int num_warmup_discards = 5;
+    constexpr int num_warmup_discards = 5; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -192,10 +180,6 @@ xoshiro256plusplus::next()
 DEF_URBG_SUBCLASS(xoshiro256starstar, SINGLE_ARG(std::array<uint64_t, 4>), uint64_t)
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoshiro256starstar::init()
 {
@@ -207,7 +191,7 @@ xoshiro256starstar::init()
         }
     }
 
-    constexpr int num_warmup_discards = 6;
+    constexpr int num_warmup_discards = 7; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -245,10 +229,6 @@ xoshiro256starstar::next()
 DEF_URBG_SUBCLASS(xoshiro512plusplus, SINGLE_ARG(std::array<uint64_t, 8>), uint64_t)
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoshiro512plusplus::init()
 {
@@ -260,7 +240,7 @@ xoshiro512plusplus::init()
         }
     }
 
-    constexpr int num_warmup_discards = 8;
+    constexpr int num_warmup_discards = 11; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
@@ -303,10 +283,6 @@ xoshiro512plusplus::next()
 DEF_URBG_SUBCLASS(xoshiro512starstar, SINGLE_ARG(std::array<uint64_t, 8>), uint64_t)
 
 /// Prepare the initial state
-/**
-* The warm-up discards the zero-seed outputs that still have mostly zero bits (found
-* empirically).
-*/
 void
 xoshiro512starstar::init()
 {
@@ -318,7 +294,7 @@ xoshiro512starstar::init()
         }
     }
 
-    constexpr int num_warmup_discards = 8;
+    constexpr int num_warmup_discards = 8; // See warmup-survey.cpp
     for (int i = 0; i < num_warmup_discards; ++i)
     {
         (void)next();
