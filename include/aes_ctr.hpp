@@ -6,8 +6,9 @@
 * \file
 * \author Steven Ward
 *
-* Each PRNG encrypts a counter with a fixed key.  The number in its name is the number of
-* rounds of AES.  In the state, s[0] is the counter and s[1] is the key.
+* Each PRNG encrypts a counter with fixed keys.  The number in its name is the number of
+* rounds of AES, and each round has its own key.  In the state, s[0] is the counter and the
+* remaining elements are the keys.
 */
 
 #pragma once
@@ -19,6 +20,7 @@
 #include "urbg_base_class.hpp"
 #include "wyprimes.hpp"
 
+#include <cstddef>
 #include <cstdint>
 #include <immintrin.h>
 
@@ -58,23 +60,27 @@ rectify_key(__m128i key)
 
 /// Prepare the initial state of an AES counter PRNG
 /**
-* The key s[1] is adjusted, if necessary, so that its 64-bit lanes differ.
+* The keys are adjusted, if necessary, so that their 64-bit lanes differ.
 */
+template <size_t N>
 inline void
-aes_ctr_init(simd_arr_t<2>& s)
+aes_ctr_init(simd_arr_t<N>& s)
 {
-    s[1] = rectify_key(s[1]);
+    for (size_t i = 1; i < N; ++i)
+    {
+        s[i] = rectify_key(s[i]);
+    }
 }
 
-/// Encrypt the counter s[0] with the key s[1] in \a Nr rounds of AES, and advance it
+/// Use AES to encrypt the counter with the keys s[1] to s[N-1], and advance it
 /**
 * It takes 2 rounds for every input bit to affect every output bit.  After 1 round, an input
 * byte reaches only the 4 bytes of one column.
 */
-template <int Nr>
-requires (Nr >= 1)
+template <size_t N>
+requires (N >= 1+2)
 [[nodiscard]] inline __uint128_t
-aes_ctr_next(simd_arr_t<2>& s)
+aes_ctr_next(simd_arr_t<N>& s)
 {
     /*
     * The counter increment \c inc used below forms a Weyl sequence.
@@ -90,15 +96,15 @@ aes_ctr_next(simd_arr_t<2>& s)
     __m128i dst = s[0];
     s[0] = _mm_add_epi64(s[0], inc);
 
-    for (int r = 0; r < Nr; ++r)
+    for (size_t i = 1; i < N; ++i)
     {
-        dst = _mm_aesenc_si128(dst, s[1]);
+        dst = _mm_aesenc_si128(dst, s[i]);
     }
 
     return uint128_from_m128i(dst);
 }
 
-DEF_URBG_SUBCLASS(aes_r2_ctr_128, simd_arr_t<2>, __uint128_t)
+DEF_URBG_SUBCLASS(aes_r2_ctr_128, simd_arr_t<1+2>, __uint128_t)
 
 /// Prepare the initial state
 void
@@ -110,10 +116,10 @@ aes_r2_ctr_128::init()
 aes_r2_ctr_128::result_type
 aes_r2_ctr_128::next()
 {
-    return aes_ctr_next<2>(s);
+    return aes_ctr_next(s);
 }
 
-DEF_URBG_SUBCLASS(aes_r3_ctr_128, simd_arr_t<2>, __uint128_t)
+DEF_URBG_SUBCLASS(aes_r3_ctr_128, simd_arr_t<1+3>, __uint128_t)
 
 /// Prepare the initial state
 void
@@ -125,10 +131,10 @@ aes_r3_ctr_128::init()
 aes_r3_ctr_128::result_type
 aes_r3_ctr_128::next()
 {
-    return aes_ctr_next<3>(s);
+    return aes_ctr_next(s);
 }
 
-DEF_URBG_SUBCLASS(aes_r4_ctr_128, simd_arr_t<2>, __uint128_t)
+DEF_URBG_SUBCLASS(aes_r4_ctr_128, simd_arr_t<1+4>, __uint128_t)
 
 /// Prepare the initial state
 void
@@ -140,7 +146,7 @@ aes_r4_ctr_128::init()
 aes_r4_ctr_128::result_type
 aes_r4_ctr_128::next()
 {
-    return aes_ctr_next<4>(s);
+    return aes_ctr_next(s);
 }
 
 #else
