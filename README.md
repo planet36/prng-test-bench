@@ -75,7 +75,17 @@ Run `./warmup-survey` to survey the warm-ups.
 
 ## Adding a PRNG
 
-To add a PRNG, follow the registration steps under Architecture in [CLAUDE.md](CLAUDE.md).
+To add a PRNG, register it in five places, which must stay in sync:
+
+1. Include its header in `include/prng.hpp`.
+2. Add `CREATE_PRNG_INFO_MAP_ENTRY(name)` to `prng_name_to_info` in `include/prng.hpp`.
+3. Add `CONDITIONAL_DUMP(name)` to `main` in `prng-dump.cpp`.
+4. Add `REGISTER_BENCHMARK_PRNG_NEXT(name)` to `main` in `prng-next-benchmark.cpp`.
+5. Add `REGISTER_BENCHMARK_PRNG_CONSTRUCT(name)` to `main` in `prng-construct-benchmark.cpp`.
+
+If `init()` has a warm-up, also add the PRNG to the list in `main()` of `warmup-survey.cpp`.
+
+Keep the existing order (mostly alphabetical) and column alignment.  Guard ISA-dependent PRNGs with the same `#if defined(__AES__)` / `__PCLMUL__` / `__SHA__` in all of these files, and wrap the PRNG's own header in that guard too (with a `#warning` in the `#else`, as `aes_ctr.hpp` does).  `prng.hpp` includes every header, so an unguarded header breaks the build on a CPU target that lacks the instruction set.  The Makefile builds with `-march=native`, so which guarded PRNGs exist depends on the CPU of the machine that builds them.
 
 ## Requirements
 

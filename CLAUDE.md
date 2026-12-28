@@ -1,4 +1,4 @@
-# CLAUDE.md
+# prng-test-bench
 
 ## What this is
 
@@ -106,22 +106,9 @@ source in a code comment.  These PRNGs use upstream's counts.
 The survey does not read the counts, so when a warm-up or a zero-seed fix-up changes, rerun it
 and update the count by hand.
 
-**Registration has five places that must stay in sync.**  Adding a PRNG takes these steps.
-
-1. Include its header in `include/prng.hpp`.
-2. Add `CREATE_PRNG_INFO_MAP_ENTRY(name)` to `prng_name_to_info` in `include/prng.hpp`.
-3. Add `CONDITIONAL_DUMP(name)` to `main` in `prng-dump.cpp`.
-4. Add `REGISTER_BENCHMARK_PRNG_NEXT(name)` to `main` in `prng-next-benchmark.cpp`.
-5. Add `REGISTER_BENCHMARK_PRNG_CONSTRUCT(name)` to `main` in `prng-construct-benchmark.cpp`.
-
-If `init()` has a warm-up, also add the PRNG to the list in `main()` of `warmup-survey.cpp`.
-
-Keep the existing order (mostly alphabetical) and column alignment.  Guard ISA-dependent
-PRNGs with the same `#if defined(__AES__)` / `__PCLMUL__` / `__SHA__` in all of these files,
-and wrap the PRNG's own header in that guard too (with a `#warning` in the `#else`, as
-`aes_ctr.hpp` does).  `prng.hpp` includes every header, so an unguarded header breaks the
-build on a CPU target that lacks the instruction set.  The Makefile builds with `-march=native`,
-so which guarded PRNGs exist depends on the CPU of the machine that builds them.
+**Registration has five places that must stay in sync.**  "Adding a PRNG" in `README.md` lists
+them, along with the rules for order, alignment, and ISA guards.  Read it before adding,
+renaming, or removing a PRNG.
 
 **Seed types.**  The two `make_seeded` overloads in `prng-dump.cpp` turn a seed type into a
 seeded PRNG.  They tell the repo's own PRNGs from `std` engines with the `my_urbg` concept in
