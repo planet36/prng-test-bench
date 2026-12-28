@@ -132,7 +132,8 @@ and `zero` pass byte arrays, while `default` and `random` both use the default c
 
 ## Conventions
 
-@COMMENT-STYLE.md
+Before writing any prose, including code comments and chat replies, read @COMMENT-STYLE.md
+and follow its rules.
 
 - Code files carry `SPDX-FileCopyrightText` / `SPDX-License-Identifier` headers.  A new file
   takes MPL-2.0, and a header copied from upstream keeps upstream's license.
