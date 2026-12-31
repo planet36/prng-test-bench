@@ -44,7 +44,7 @@ declare -r -a VALID_TFS=(0 1 2)
 declare -r DEFAULT_TF=1
 
 declare -r -a VALID_TES=(0 1 10)
-# te=1 takes about 2.7 times as long as te=0
+# With tf=1 and a length of 1GB, te=1 takes about 7 times as long as te=0.
 declare -r DEFAULT_TE=0
 
 declare -r DEFAULT_TLMIN=256MB
