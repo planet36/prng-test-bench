@@ -1,0 +1,10 @@
+RNG_test using PractRand version 0.96-planet36
+RNG = RNG_stdin32, seed = unknown
+test set = core, folding = standard (32 bit)
+
+rng=RNG_stdin32, seed=unknown
+length= 256 mebibytes (2^28 bytes), time= 0.9 seconds
+  Test Name                         Raw       Processed     Evaluation
+  BCFN(2+0,13-2U)                   R=  -7.0  p =1-1.2e-3   unusual          
+  ...and 155 test result(s) without anomalies
+
