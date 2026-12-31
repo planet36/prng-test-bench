@@ -1,13 +1,13 @@
-RNG_test using PractRand version 0.95-planet36
+RNG_test using PractRand version 0.96-planet36
 RNG = RNG_stdin16, seed = unknown
 test set = core, folding = standard (16 bit)
 
 rng=RNG_stdin16, seed=unknown
-length= 256 mebibytes (2^28 bytes), time= 1.1 seconds
+length= 256 mebibytes (2^28 bytes), time= 1.2 seconds
   Test Name                         Raw       Processed     Evaluation
-  [Low4/16]BCFN(2+0,13-3,T)         R=  +8.9  p =  5.1e-4   unusual          
-  [Low4/16]BCFN(2+1,13-3,T)         R= +15.9  p =  2.5e-7   very suspicious  
-  [Low1/16]BCFN(2+0,13-5,T)         R= +24.3  p =  1.0e-9    VERY SUSPICIOUS 
-  [Low1/16]DC6-9x1Bytes-1           R= +33.3  p =  5.9e-19    FAIL !         
-  ...and 168 test result(s) without anomalies
+  [Low4/16]BCFN(2+0,13-3U)          R=  +8.9  p =  5.1e-4   unusual          
+  [Low4/16]BCFN(2+1,13-3U)          R= +15.9  p =  2.5e-7   very suspicious  
+  [Low1/16]BCFN(2+0,13-5U)          R= +24.3  p =  1.0e-9    VERY SUSPICIOUS 
+  [Low1/16]DC6-9x1Bytes-1           R= +32.3  p =  2.5e-18    FAIL !         
+  ...and 155 test result(s) without anomalies
 

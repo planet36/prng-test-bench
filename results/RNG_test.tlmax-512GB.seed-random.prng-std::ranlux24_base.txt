@@ -1,23 +1,22 @@
-RNG_test using PractRand version 0.95-planet36
+RNG_test using PractRand version 0.96-planet36
 RNG = RNG_stdin16, seed = unknown
 test set = core, folding = extra
 
 rng=RNG_stdin16, seed=unknown
-length= 256 mebibytes (2^28 bytes), time= 1.1 seconds
+length= 256 mebibytes (2^28 bytes), time= 1.0 seconds
   Test Name                         Raw       Processed     Evaluation
-  [Low1/16]BCFN(2+0,13-5,T)         R= +16.6  p =  1.1e-6   suspicious       
-  [Low1/16]DC6-9x1Bytes-1           R= +31.0  p =  1.2e-17    FAIL !         
-  [Low1/32]BCFN(2+0,13-5,T)         R= +17.1  p =  7.0e-7   suspicious       
-  [Low1/32]DC6-9x1Bytes-1           R= +48.2  p =  2.2e-25    FAIL !!        
-  [Low4/16]BCFN(2+0,13-3,T)         R= +20.3  p =  2.0e-9    VERY SUSPICIOUS 
-  [Low4/16]BCFN(2+1,13-3,T)         R= +14.5  p =  1.2e-6   suspicious       
-  [Low4/16]BCFN(2+2,13-4,T)         R= +14.5  p =  2.9e-6   suspicious       
-  [Low4/32]BCFN(2+0,13-4,T)         R= +80.6  p =  3.8e-35    FAIL !!!       
-  [Low4/32]BCFN(2+1,13-4,T)         R= +41.5  p =  4.4e-18    FAIL !         
-  [Low4/32]DC6-9x1Bytes-1           R=+368.4  p =  2.5e-247   FAIL !!!!!!    
-  [Low4/64]DC6-9x1Bytes-1           R=  +9.6  p =  3.1e-5   mildly suspicious
-  [Low8/32]BCFN(2+0,13-3,T)         R= +26.1  p =  3.8e-12    FAIL           
-  [Low8/32]BCFN(2+1,13-3,T)         R= +26.7  p =  2.0e-12    FAIL           
-  [Low8/32]BCFN(2+2,13-4,T)         R= +18.5  p =  4.9e-8   very suspicious  
-  ...and 507 test result(s) without anomalies
+  [Low1/16]BCFN(2+0,13-5U)          R= +32.7  p =  5.7e-13    FAIL           
+  [Low1/16]DC6-9x1Bytes-1           R= +32.8  p =  1.3e-18    FAIL !         
+  [Low1/32]BCFN(2+0,13-5U)          R= +10.3  p =  3.2e-4   unusual          
+  [Low1/32]DC6-9x1Bytes-1           R= +47.4  p =  1.6e-25    FAIL !!        
+  [Low4/16]BCFN(2+0,13-3U)          R= +12.3  p =  1.3e-5   mildly suspicious
+  [Low4/16]BCFN(2+1,13-3U)          R= +22.4  p =  2.1e-10   VERY SUSPICIOUS 
+  [Low4/32]BCFN(2+0,13-4U)          R= +66.6  p =  4.6e-29    FAIL !!!       
+  [Low4/32]BCFN(2+1,13-4U)          R= +28.1  p =  3.1e-12    FAIL           
+  [Low4/32]DC6-9x1Bytes-1           R=+365.2  p =  1.2e-197   FAIL !!!!!!    
+  [Low4/64]DC6-9x1Bytes-1           R=  +9.7  p =  2.6e-5   mildly suspicious
+  [Low8/32]BCFN(2+0,13-3U)          R= +18.9  p =  9.4e-9   very suspicious  
+  [Low8/32]BCFN(2+1,13-3U)          R= +23.9  p =  4.1e-11   VERY SUSPICIOUS 
+  [Low8/32]BCFN(2+2,13-4U)          R= +12.4  p =  2.2e-5   mildly suspicious
+  ...and 473 test result(s) without anomalies
 

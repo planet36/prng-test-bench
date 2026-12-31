@@ -1,11 +1,10 @@
-RNG_test using PractRand version 0.95-planet36
+RNG_test using PractRand version 0.96-planet36
 RNG = RNG_stdin32, seed = unknown
 test set = core, folding = standard (32 bit)
 
 rng=RNG_stdin32, seed=unknown
-length= 256 mebibytes (2^28 bytes), time= 0.8 seconds
+length= 256 mebibytes (2^28 bytes), time= 0.7 seconds
   Test Name                         Raw       Processed     Evaluation
-  Gap-16:A                          R= +19.7  p =  2.1e-15    FAIL !         
-  Gap-16:B                          R=  +7.9  p =  1.7e-6   suspicious       
-  ...and 166 test result(s) without anomalies
+  Gap-16:B                          R=  +4.8  p =  5.8e-4   unusual          
+  ...and 155 test result(s) without anomalies
 

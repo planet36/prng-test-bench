@@ -1,5 +1,3 @@
-aes_r1_ctr_128
-degski32
 klimov_shamir_32
 std::default_random_engine
 std::minstd_rand
@@ -8,4 +6,3 @@ std::mt19937
 std::mt19937_64
 std::ranlux24_base
 std::ranlux48_base
-xxh3_avalanche

@@ -1,9 +1,12 @@
 RNG_test.tlmax-256MB.seed-random.prng-aes_compress_r2_ctr2_128.txt
 RNG_test.tlmax-256MB.seed-random.prng-aes_compress_r3_ctr2_128.txt
+RNG_test.tlmax-256MB.seed-random.prng-aes_compress_r4_ctr2_128.txt
 RNG_test.tlmax-256MB.seed-random.prng-aes_r2_ctr_128.txt
 RNG_test.tlmax-256MB.seed-random.prng-aes_r3_ctr_128.txt
+RNG_test.tlmax-256MB.seed-random.prng-aes_r4_ctr_128.txt
 RNG_test.tlmax-256MB.seed-random.prng-biski64.txt
 RNG_test.tlmax-256MB.seed-random.prng-clmulrand.txt
+RNG_test.tlmax-256MB.seed-random.prng-degski32.txt
 RNG_test.tlmax-256MB.seed-random.prng-degski64.txt
 RNG_test.tlmax-256MB.seed-random.prng-ettinger_mixer.txt
 RNG_test.tlmax-256MB.seed-random.prng-gjrand.txt
@@ -17,6 +20,10 @@ RNG_test.tlmax-256MB.seed-random.prng-lehmer64.txt
 RNG_test.tlmax-256MB.seed-random.prng-lxm.txt
 RNG_test.tlmax-256MB.seed-random.prng-mcg128.txt
 RNG_test.tlmax-256MB.seed-random.prng-moremur.txt
+RNG_test.tlmax-256MB.seed-random.prng-mrc32.txt
+RNG_test.tlmax-256MB.seed-random.prng-mrc64.txt
+RNG_test.tlmax-256MB.seed-random.prng-mrsf32.txt
+RNG_test.tlmax-256MB.seed-random.prng-mrsf64.txt
 RNG_test.tlmax-256MB.seed-random.prng-msws32.txt
 RNG_test.tlmax-256MB.seed-random.prng-msws64.txt
 RNG_test.tlmax-256MB.seed-random.prng-mumx_ctr2.txt
@@ -78,8 +85,7 @@ RNG_test.tlmax-256MB.seed-random.prng-xoshiro256plusplus.txt
 RNG_test.tlmax-256MB.seed-random.prng-xoshiro256starstar.txt
 RNG_test.tlmax-256MB.seed-random.prng-xoshiro512plusplus.txt
 RNG_test.tlmax-256MB.seed-random.prng-xoshiro512starstar.txt
-RNG_test.tlmax-256MB.seed-random.prng-xsm32.txt
-RNG_test.tlmax-256MB.seed-random.prng-xsm64.txt
 RNG_test.tlmax-256MB.seed-random.prng-xxh32_avalanche.txt
+RNG_test.tlmax-256MB.seed-random.prng-xxh3_avalanche.txt
 RNG_test.tlmax-256MB.seed-random.prng-xxh3_rrmxmx.txt
 RNG_test.tlmax-256MB.seed-random.prng-xxh64_avalanche.txt

@@ -1,9 +1,12 @@
 aes_compress_r2_ctr2_128
 aes_compress_r3_ctr2_128
+aes_compress_r4_ctr2_128
 aes_r2_ctr_128
 aes_r3_ctr_128
+aes_r4_ctr_128
 biski64
 clmulrand
+degski32
 degski64
 ettinger_mixer
 gjrand
@@ -17,6 +20,10 @@ lehmer64
 lxm
 mcg128
 moremur
+mrc32
+mrc64
+mrsf32
+mrsf64
 msws32
 msws64
 mumx_ctr2
@@ -76,8 +83,7 @@ xoshiro256plusplus
 xoshiro256starstar
 xoshiro512plusplus
 xoshiro512starstar
-xsm32
-xsm64
 xxh32_avalanche
+xxh3_avalanche
 xxh3_rrmxmx
 xxh64_avalanche

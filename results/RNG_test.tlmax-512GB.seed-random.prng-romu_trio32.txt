@@ -1,54 +1,54 @@
-RNG_test using PractRand version 0.95-planet36
+RNG_test using PractRand version 0.96-planet36
 RNG = RNG_stdin32, seed = unknown
 test set = core, folding = extra
 
 rng=RNG_stdin32, seed=unknown
-length= 256 mebibytes (2^28 bytes), time= 0.7 seconds
-  no anomalies in 521 test result(s)
+length= 256 mebibytes (2^28 bytes), time= 0.5 seconds
+  no anomalies in 486 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 512 mebibytes (2^29 bytes), time= 1.9 seconds
-  no anomalies in 563 test result(s)
+length= 512 mebibytes (2^29 bytes), time= 1.5 seconds
+  no anomalies in 523 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 1 gibibyte (2^30 bytes), time= 3.2 seconds
+length= 1 gibibyte (2^30 bytes), time= 2.8 seconds
+  no anomalies in 561 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 2 gibibytes (2^31 bytes), time= 5.0 seconds
+  no anomalies in 600 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 4 gibibytes (2^32 bytes), time= 9.1 seconds
+  no anomalies in 637 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 8 gibibytes (2^33 bytes), time= 16.4 seconds
+  no anomalies in 671 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 16 gibibytes (2^34 bytes), time= 29.3 seconds
+  no anomalies in 703 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 32 gibibytes (2^35 bytes), time= 53.4 seconds
   Test Name                         Raw       Processed     Evaluation
-  [Low1/64]BCFN(2+2,13-5,T)         R= +11.1  p =  1.5e-4   unusual          
-  ...and 608 test result(s) without anomalies
+  [Low4/32]BCFN(2+0,13-0U)          R=  +9.4  p =  1.5e-4   unusual          
+  ...and 733 test result(s) without anomalies
 
 rng=RNG_stdin32, seed=unknown
-length= 2 gibibytes (2^31 bytes), time= 5.4 seconds
-  no anomalies in 653 test result(s)
+length= 64 gibibytes (2^36 bytes), time= 99.6 seconds
+  no anomalies in 764 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 4 gibibytes (2^32 bytes), time= 9.9 seconds
-  no anomalies in 692 test result(s)
+length= 128 gibibytes (2^37 bytes), time= 194 seconds
+  no anomalies in 794 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 8 gibibytes (2^33 bytes), time= 18.1 seconds
-  no anomalies in 732 test result(s)
+length= 256 gibibytes (2^38 bytes), time= 384 seconds
+  no anomalies in 824 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 16 gibibytes (2^34 bytes), time= 34.9 seconds
-  no anomalies in 770 test result(s)
-
-rng=RNG_stdin32, seed=unknown
-length= 32 gibibytes (2^35 bytes), time= 69.9 seconds
-  no anomalies in 805 test result(s)
-
-rng=RNG_stdin32, seed=unknown
-length= 64 gibibytes (2^36 bytes), time= 137 seconds
-  no anomalies in 843 test result(s)
-
-rng=RNG_stdin32, seed=unknown
-length= 128 gibibytes (2^37 bytes), time= 265 seconds
-  no anomalies in 880 test result(s)
-
-rng=RNG_stdin32, seed=unknown
-length= 256 gibibytes (2^38 bytes), time= 506 seconds
-  no anomalies in 915 test result(s)
-
-rng=RNG_stdin32, seed=unknown
-length= 512 gibibytes (2^39 bytes), time= 1028 seconds
-  no anomalies in 952 test result(s)
+length= 512 gibibytes (2^39 bytes), time= 756 seconds
+  no anomalies in 853 test result(s)
 

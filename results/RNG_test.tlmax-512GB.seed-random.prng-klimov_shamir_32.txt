@@ -1,18 +1,20 @@
-RNG_test using PractRand version 0.95-planet36
+RNG_test using PractRand version 0.96-planet36
 RNG = RNG_stdin32, seed = unknown
 test set = core, folding = extra
 
 rng=RNG_stdin32, seed=unknown
 length= 256 mebibytes (2^28 bytes), time= 0.6 seconds
   Test Name                         Raw       Processed     Evaluation
-  TMFn(2+1):wl                      R=+227.7  p~=   5e-130    FAIL !!!!!     
-  TMFn(2+2):wl                      R=+366.3  p~=   1e-213    FAIL !!!!!!    
-  TMFn(2+3):wl                      R=+184.1  p~=   9e-104    FAIL !!!!!     
-  [Low4/16]TMFn(2+0):wl             R=+364.3  p~=   2e-212    FAIL !!!!!!    
-  [Low4/16]TMFn(2+1):wl             R=+181.3  p~=   4e-102    FAIL !!!!!     
-  [Low4/32]TMFn(2+0):wl             R=+186.1  p~=   6e-105    FAIL !!!!!     
-  [Low8/32]TMFn(2+0):wl             R=+363.6  p~=   8e-212    FAIL !!!!!!    
-  [Low8/32]TMFn(2+1):wl             R=+180.6  p~=   1e-101    FAIL !!!!!     
-  [Low8/64]TMFn(2+0):wl             R=+181.0  p~=   7e-102    FAIL !!!!!     
-  ...and 512 test result(s) without anomalies
+  TMFn(2+1):wl                      R=+241.8  p~=   1e-138    FAIL !!!!!     
+  TMFn(2+2):wl                      R=+363.4  p~=   1e-211    FAIL !!!!!!    
+  TMFn(2+3):wl                      R=+184.3  p~=   7e-104    FAIL !!!!!     
+  [Low4/16]TMFn(2+0):wl             R=+363.1  p~=   1e-211    FAIL !!!!!!    
+  [Low4/16]TMFn(2+1):wl             R=+181.0  p~=   7e-102    FAIL !!!!!     
+  [Low4/32]TMFn(2+0):wl             R=+178.5  p~=   2e-100    FAIL !!!!!     
+  [Low4/64]BDayS2(4,24)[39]         R=  +5.1  p~=  1.0e-5   unusual          
+  [Low8/32]TMFn(2+0):wl             R=+361.6  p~=   1e-210    FAIL !!!!!!    
+  [Low8/32]TMFn(2+1):wl             R=+181.7  p~=   2e-102    FAIL !!!!!     
+  [Low8/64]BDayS2(4,24)[42]         R=  +8.0  p~=  2.7e-12   VERY SUSPICIOUS 
+  [Low8/64]TMFn(2+0):wl             R=+179.2  p~=   8e-101    FAIL !!!!!     
+  ...and 475 test result(s) without anomalies
 

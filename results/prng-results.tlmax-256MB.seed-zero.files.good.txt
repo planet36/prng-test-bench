@@ -1,9 +1,12 @@
 RNG_test.tlmax-256MB.seed-zero.prng-aes_compress_r2_ctr2_128.txt
 RNG_test.tlmax-256MB.seed-zero.prng-aes_compress_r3_ctr2_128.txt
+RNG_test.tlmax-256MB.seed-zero.prng-aes_compress_r4_ctr2_128.txt
 RNG_test.tlmax-256MB.seed-zero.prng-aes_r2_ctr_128.txt
 RNG_test.tlmax-256MB.seed-zero.prng-aes_r3_ctr_128.txt
+RNG_test.tlmax-256MB.seed-zero.prng-aes_r4_ctr_128.txt
 RNG_test.tlmax-256MB.seed-zero.prng-biski64.txt
 RNG_test.tlmax-256MB.seed-zero.prng-clmulrand.txt
+RNG_test.tlmax-256MB.seed-zero.prng-degski32.txt
 RNG_test.tlmax-256MB.seed-zero.prng-degski64.txt
 RNG_test.tlmax-256MB.seed-zero.prng-ettinger_mixer.txt
 RNG_test.tlmax-256MB.seed-zero.prng-gjrand.txt
@@ -17,6 +20,10 @@ RNG_test.tlmax-256MB.seed-zero.prng-lehmer64.txt
 RNG_test.tlmax-256MB.seed-zero.prng-lxm.txt
 RNG_test.tlmax-256MB.seed-zero.prng-mcg128.txt
 RNG_test.tlmax-256MB.seed-zero.prng-moremur.txt
+RNG_test.tlmax-256MB.seed-zero.prng-mrc32.txt
+RNG_test.tlmax-256MB.seed-zero.prng-mrc64.txt
+RNG_test.tlmax-256MB.seed-zero.prng-mrsf32.txt
+RNG_test.tlmax-256MB.seed-zero.prng-mrsf64.txt
 RNG_test.tlmax-256MB.seed-zero.prng-msws32.txt
 RNG_test.tlmax-256MB.seed-zero.prng-msws64.txt
 RNG_test.tlmax-256MB.seed-zero.prng-mumx_ctr2.txt
@@ -76,8 +83,7 @@ RNG_test.tlmax-256MB.seed-zero.prng-xoshiro256plusplus.txt
 RNG_test.tlmax-256MB.seed-zero.prng-xoshiro256starstar.txt
 RNG_test.tlmax-256MB.seed-zero.prng-xoshiro512plusplus.txt
 RNG_test.tlmax-256MB.seed-zero.prng-xoshiro512starstar.txt
-RNG_test.tlmax-256MB.seed-zero.prng-xsm32.txt
-RNG_test.tlmax-256MB.seed-zero.prng-xsm64.txt
 RNG_test.tlmax-256MB.seed-zero.prng-xxh32_avalanche.txt
+RNG_test.tlmax-256MB.seed-zero.prng-xxh3_avalanche.txt
 RNG_test.tlmax-256MB.seed-zero.prng-xxh3_rrmxmx.txt
 RNG_test.tlmax-256MB.seed-zero.prng-xxh64_avalanche.txt

@@ -1,14 +1,15 @@
-RNG_test using PractRand version 0.95-planet36
+RNG_test using PractRand version 0.96-planet36
 RNG = RNG_stdin32, seed = unknown
 test set = core, folding = standard (32 bit)
 
 rng=RNG_stdin32, seed=unknown
-length= 256 mebibytes (2^28 bytes), time= 0.8 seconds
+length= 256 mebibytes (2^28 bytes), time= 0.9 seconds
   Test Name                         Raw       Processed     Evaluation
   TMFn(2+1):wl                      R=+233.2  p~=   2e-133    FAIL !!!!!     
   TMFn(2+2):wl                      R=+375.1  p~=   1e-218    FAIL !!!!!!    
   TMFn(2+3):wl                      R=+183.2  p~=   3e-103    FAIL !!!!!     
+  [Low8/32]BDayS2(4,24)[45]         R=  +6.5  p~=  2.0e-8   very suspicious  
   [Low8/32]TMFn(2+0):wl             R=+369.1  p~=   4e-215    FAIL !!!!!!    
   [Low8/32]TMFn(2+1):wl             R=+176.1  p~=   6e-99     FAIL !!!!!     
-  ...and 163 test result(s) without anomalies
+  ...and 150 test result(s) without anomalies
 
