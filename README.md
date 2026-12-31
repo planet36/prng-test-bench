@@ -43,7 +43,7 @@ Run `make short-test` to test every PRNG to 256MB with each seed type (`default`
 
 Run `make long-test` to test every PRNG to 512GB with random seeds.
 - It runs `make short-test` first, so the benchmark and 256MB results are also overwritten.
-- It takes about 27.7 hours to finish.
+- It takes about 22.5 hours to finish.
 - The PractRand output goes to `results/prng-results.tlmax-512GB.summary.txt`.
 
 ### Testing some PRNGs

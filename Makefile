@@ -86,7 +86,7 @@ short-test: prng-dump benchmark | $(OUTPUT_DIR)
 		-s default -s pattern -s random -s zero \
 		&> $(OUTPUT_DIR)/prng-results.tlmax-$(TLMAX_SHORT).summary.txt
 
-# This takes about 27.7 hours (random).
+# This takes about 22.5 hours (random).
 long-test: short-test | $(OUTPUT_DIR)
 	bash test-prng-dump.bash -j $(J_LONG) -f $(TF_LONG) -m $(TLMAX_LONG) \
 		-s random \
