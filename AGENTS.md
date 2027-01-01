@@ -59,8 +59,8 @@ A manual run looks like this.
 
 `result_bits` is the number of uniformly random bits each call returns.  `prng-dump` writes
 each value in a word of the largest power of 2 bits that is at most `result_bits`, and
-`stdinN` has to match that word.  For example, `std::ranlux24` returns 24 bits, so it needs
-`stdin16`.  `RNG_test` accepts at most `stdin64`, so a 128-bit PRNG also uses `stdin64`.
+`stdinN` has to match that word.  For example, `std::ranlux24_base` returns 24 bits, so it
+needs `stdin16`.  `RNG_test` accepts at most `stdin64`, so a 128-bit PRNG also uses `stdin64`.
 
 ## Architecture
 

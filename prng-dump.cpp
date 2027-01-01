@@ -380,9 +380,9 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
     CONDITIONAL_DUMP(std::mt19937_64           )
     CONDITIONAL_DUMP(std::philox4x32           )
     CONDITIONAL_DUMP(std::philox4x64           )
-    CONDITIONAL_DUMP(std::ranlux24             )
+    //CONDITIONAL_DUMP(std::ranlux24           ) // much too slow
     CONDITIONAL_DUMP(std::ranlux24_base        )
-    CONDITIONAL_DUMP(std::ranlux48             )
+    //CONDITIONAL_DUMP(std::ranlux48           ) // much too slow
     CONDITIONAL_DUMP(std::ranlux48_base        )
 
     // mine
@@ -552,9 +552,7 @@ std::mt19937                 32  0                               4294967295  500
 std::mt19937_64              64  0                     18446744073709551615  2504
 std::philox4x32              32  0                               4294967295    88
 std::philox4x64              64  0                     18446744073709551615    88
-std::ranlux24                24  0                                 16777215   216
 std::ranlux24_base           24  0                                 16777215   208
-std::ranlux48                48  0                          281474976710655   120
 std::ranlux48_base           48  0                          281474976710655   112
 ttwanghash64                 64  0                     18446744073709551615     8
 tyche_i_32                   32  0                               4294967295    16

@@ -20,7 +20,7 @@ This command tests one PRNG by hand.
 ./prng-dump -s zero wyrand | RNG_test stdin64 -tlmax 256MB -multithreaded
 ```
 
-The second column of `./prng-dump -i` is the number of uniformly random bits each call returns.  `prng-dump` writes each value in a word of the largest power of 2 bits that is at most that number, and the `stdinN` given to `RNG_test` has to match that word.  For example, `std::ranlux24` returns 24 bits, so it needs `stdin16`.  `RNG_test` accepts at most `stdin64`, so a 128-bit PRNG also uses `stdin64`.
+The second column of `./prng-dump -i` is the number of uniformly random bits each call returns.  `prng-dump` writes each value in a word of the largest power of 2 bits that is at most that number, and the `stdinN` given to `RNG_test` has to match that word.  For example, `std::ranlux24_base` returns 24 bits, so it needs `stdin16`.  `RNG_test` accepts at most `stdin64`, so a 128-bit PRNG also uses `stdin64`.
 
 ### Benchmarks
 
@@ -90,6 +90,8 @@ To add a PRNG, register it in five places, which must stay in sync:
 5. Add `REGISTER_BENCHMARK_PRNG_CONSTRUCT(name)` to `main` in `prng-construct-benchmark.cpp`.
 
 If `init()` has a warm-up, also add the PRNG to the list in `main()` of `warmup-survey.cpp`.
+
+`std::ranlux24` and `std::ranlux48` are deliberate exceptions.  They are much too slow to test with PractRand, so they are commented out in `include/prng.hpp` and `prng-dump.cpp`, but they are still in both benchmark programs.  Comment out a PRNG in both of those files or in neither, because `test-prng-dump.bash` stops early if `./prng-dump -i` lists a PRNG that `prng-dump` cannot dump.
 
 Keep the existing order (mostly alphabetical) and column alignment.  Guard ISA-dependent PRNGs with the same `#if defined(__AES__)` / `__PCLMUL__` / `__SHA__` in all of these files, and wrap the PRNG's own header in that guard too (with a `#warning` in the `#else`, as `aes_ctr.hpp` does).  `prng.hpp` includes every header, so an unguarded header breaks the build on a CPU target that lacks the instruction set.  The Makefile builds with `-march=native`, so which guarded PRNGs exist depends on the CPU of the machine that builds them.
 
