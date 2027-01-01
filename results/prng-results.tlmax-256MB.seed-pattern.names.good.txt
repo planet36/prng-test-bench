@@ -64,6 +64,8 @@ std::philox4x64
 std::ranlux24
 std::ranlux48
 ttwanghash64
+tyche_i_32
+tyche_i_64
 wyrand
 xnasam
 xnasamx

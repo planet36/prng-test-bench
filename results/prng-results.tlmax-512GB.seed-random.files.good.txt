@@ -54,6 +54,8 @@ RNG_test.tlmax-512GB.seed-random.prng-std::philox4x32.txt
 RNG_test.tlmax-512GB.seed-random.prng-std::philox4x64.txt
 RNG_test.tlmax-512GB.seed-random.prng-std::ranlux24.txt
 RNG_test.tlmax-512GB.seed-random.prng-std::ranlux48.txt
+RNG_test.tlmax-512GB.seed-random.prng-tyche_i_32.txt
+RNG_test.tlmax-512GB.seed-random.prng-tyche_i_64.txt
 RNG_test.tlmax-512GB.seed-random.prng-wyrand.txt
 RNG_test.tlmax-512GB.seed-random.prng-xnasam.txt
 RNG_test.tlmax-512GB.seed-random.prng-xnasamx.txt

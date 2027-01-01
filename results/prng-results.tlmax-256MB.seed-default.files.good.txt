@@ -66,6 +66,8 @@ RNG_test.tlmax-256MB.seed-default.prng-std::philox4x64.txt
 RNG_test.tlmax-256MB.seed-default.prng-std::ranlux24.txt
 RNG_test.tlmax-256MB.seed-default.prng-std::ranlux48.txt
 RNG_test.tlmax-256MB.seed-default.prng-ttwanghash64.txt
+RNG_test.tlmax-256MB.seed-default.prng-tyche_i_32.txt
+RNG_test.tlmax-256MB.seed-default.prng-tyche_i_64.txt
 RNG_test.tlmax-256MB.seed-default.prng-wyrand.txt
 RNG_test.tlmax-256MB.seed-default.prng-xnasam.txt
 RNG_test.tlmax-256MB.seed-default.prng-xnasamx.txt
