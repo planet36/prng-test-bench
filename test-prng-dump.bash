@@ -260,7 +260,7 @@ do
         # bits the RNG produces at a time, or if it's not one of those options.
 
         # stdinN must match the size of the words prng-dump writes, which is the largest
-        # power of 2 bits that is at most PRNG_RESULT_SIZE_BITS.  Nothing reports a
+        # power of 2 bits that is at most PRNG_RESULT_SIZE_BITS.  RNG_test cannot detect a
         # mismatch.  A 128-bit word is read as two 64-bit words.
 
         STDIN='stdin'
@@ -277,6 +277,10 @@ do
         elif ((PRNG_RESULT_SIZE_BITS >= 8))
         then
             STDIN='stdin8'
+        else
+            printf 'Error: Invalid number of result bits for %q: %q\n' \
+                "$PRNG_NAME" "$PRNG_RESULT_SIZE_BITS" 1>&2
+            exit 1
         fi
 
         printf "./prng-dump -s %s %s | RNG_test %s -tf %d -te %d -tlmin %s -tlmax %s %s > %q\n" \
