@@ -104,36 +104,6 @@ aes_ctr_next(simd_arr_t<N>& s)
     return uint128_from_m128i(dst);
 }
 
-DEF_URBG_SUBCLASS(aes_r2_ctr_128, simd_arr_t<1+2>, __uint128_t)
-
-/// Prepare the initial state
-void
-aes_r2_ctr_128::init()
-{
-    aes_ctr_init(s);
-}
-
-aes_r2_ctr_128::result_type
-aes_r2_ctr_128::next()
-{
-    return aes_ctr_next(s);
-}
-
-DEF_URBG_SUBCLASS(aes_r3_ctr_128, simd_arr_t<1+3>, __uint128_t)
-
-/// Prepare the initial state
-void
-aes_r3_ctr_128::init()
-{
-    aes_ctr_init(s);
-}
-
-aes_r3_ctr_128::result_type
-aes_r3_ctr_128::next()
-{
-    return aes_ctr_next(s);
-}
-
 DEF_URBG_SUBCLASS(aes_r4_ctr_128, simd_arr_t<1+4>, __uint128_t)
 
 /// Prepare the initial state

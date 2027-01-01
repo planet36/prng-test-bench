@@ -390,8 +390,6 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
     CONDITIONAL_DUMP(aes_compress_r2_ctr2_128 )
     CONDITIONAL_DUMP(aes_compress_r3_ctr2_128 )
     CONDITIONAL_DUMP(aes_compress_r4_ctr2_128 )
-    CONDITIONAL_DUMP(aes_r2_ctr_128           )
-    CONDITIONAL_DUMP(aes_r3_ctr_128           )
     CONDITIONAL_DUMP(aes_r4_ctr_128           )
 #endif
     CONDITIONAL_DUMP(biski64                  )
@@ -488,8 +486,6 @@ Output:
 aes_compress_r2_ctr2_128    128  0  340282366920938463463374607431768211455    32
 aes_compress_r3_ctr2_128    128  0  340282366920938463463374607431768211455    32
 aes_compress_r4_ctr2_128    128  0  340282366920938463463374607431768211455    32
-aes_r2_ctr_128              128  0  340282366920938463463374607431768211455    48
-aes_r3_ctr_128              128  0  340282366920938463463374607431768211455    64
 aes_r4_ctr_128              128  0  340282366920938463463374607431768211455    80
 biski64                      64  0                     18446744073709551615    24
 clmulrand                    64  0                     18446744073709551615    16
