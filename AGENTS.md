@@ -88,12 +88,14 @@ seed those outputs have mostly zero bits.  For several PRNGs, the zero seed fail
 immediately without the warm-up.  The xoshiro and xoroshiro families never leave an all-zero
 state, so their `init()` first replaces it with 1, 2, 3, and so on.  The mrsf family never
 leaves it either, and its `init()` replaces it with all bits set, as upstream's `seed` does.
+The Tyche-i PRNGs never leave it either, and their `init()` replaces it with
+`tyche_start_state`, which comes from the constants in the paper's setup.
 
 `warmup-survey` starts each such PRNG from the state `init()` has before the warm-up and
 reports how many outputs to discard before they look filled, followed by the per-call
 percentages behind each count.  Its list in `main()` must start each PRNG from zeros
-(`zero_start`), from 1, 2, 3, and so on (`iota_start`), or from all bits set (`ones_start`),
-matching its `init()`.
+(`zero_start`), from 1, 2, 3, and so on (`iota_start`), from all bits set (`ones_start`), or
+from `tyche_start_state` (`tyche_start`), matching its `init()`.
 
 The counts (`num_warmup_discards`) are set by hand.  When upstream's seeding code discards
 outputs, use its count, even when the survey reports a different one.  Otherwise, use the
@@ -104,6 +106,8 @@ source in a code comment.  These PRNGs use upstream's counts.
 - `biski64` uses the 16 from `biski64_warmup`.
 - `mrc32` uses 7, `mrc64` uses 6, `mrsf32` and `mrsf64` use 8, `sfc32` uses 12, and `sfc64` uses
   8, all from PractRand's `seed`.
+- `tyche_i_32` uses the 20 from the setup in the paper.  `tyche_i_64` is not in the paper, but
+  it uses the same count.
 
 The survey does not read the counts, so when a warm-up or a zero-seed fix-up changes, rerun it
 and update the count by hand.

@@ -50,6 +50,7 @@
 #include "staffordMix13.hpp"
 #include "stc_crand.hpp"
 #include "ttwanghash64.hpp"
+#include "tyche.hpp"
 #include "wyrand.hpp"
 #include "xoroshiro.hpp"
 #include "xoroshiro128aox.hpp"
@@ -193,6 +194,8 @@ const std::map<std::string, prng_info_t> prng_name_to_info{
     CREATE_PRNG_INFO_MAP_ENTRY(stc_crand32              ),
     CREATE_PRNG_INFO_MAP_ENTRY(stc_crand64              ),
     CREATE_PRNG_INFO_MAP_ENTRY(ttwanghash64             ),
+    CREATE_PRNG_INFO_MAP_ENTRY(tyche_i_32               ),
+    CREATE_PRNG_INFO_MAP_ENTRY(tyche_i_64               ),
     CREATE_PRNG_INFO_MAP_ENTRY(wyrand                   ),
     CREATE_PRNG_INFO_MAP_ENTRY(xnasam                   ),
     CREATE_PRNG_INFO_MAP_ENTRY(xnasamx                  ),

@@ -454,6 +454,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
     CONDITIONAL_DUMP(stc_crand32              )
     CONDITIONAL_DUMP(stc_crand64              )
     CONDITIONAL_DUMP(ttwanghash64             )
+    CONDITIONAL_DUMP(tyche_i_32               )
+    CONDITIONAL_DUMP(tyche_i_64               )
     CONDITIONAL_DUMP(wyrand                   )
     CONDITIONAL_DUMP(xnasam                   )
     CONDITIONAL_DUMP(xnasamx                  )
@@ -555,6 +557,8 @@ std::ranlux24_base           24  0                                 16777215   20
 std::ranlux48                48  0                          281474976710655   120
 std::ranlux48_base           48  0                          281474976710655   112
 ttwanghash64                 64  0                     18446744073709551615     8
+tyche_i_32                   32  0                               4294967295    16
+tyche_i_64                   64  0                     18446744073709551615    32
 wyrand                       64  0                     18446744073709551615     8
 xnasam                       64  0                     18446744073709551615     8
 xnasamx                      64  0                     18446744073709551615     8

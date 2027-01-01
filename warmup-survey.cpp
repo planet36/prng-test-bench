@@ -105,6 +105,25 @@ struct ones_start : G
     }
 };
 
+/// A PRNG whose state can be reset to \c tyche_start_state, without a warm-up
+/**
+* The constants in this state come from the setup in the Tyche-i paper.  They are used so that
+* a zero-seeded \c tyche_i_32 gives the same outputs as the published algorithm does with a
+* seed of 0 and an index of 0.
+*/
+template <typename G>
+struct tyche_start : G
+{
+    using state_type = G::state_type;
+
+    tyche_start() : G(state_type{}) {}
+
+    static constexpr std::string_view start_name = "tyche";
+
+    /// Set the state to what init has before its warm-up when it replaces an all-zero seed
+    void reset_state() { this->s = tyche_start_state<typename state_type::value_type>; }
+};
+
 /// One value per call
 using series = std::array<double, max_calls>;
 
@@ -221,8 +240,8 @@ print_summary(const std::vector<survey_result>& results)
     std::println("  delta     at least {:.0f}% of its bits differ from the output before it",
                  threshold * 100);
     std::println("  max       the larger of the popcount and delta counts");
-    std::println("The start state is all zeros (zero), 1, 2, 3, ... (iota), or all bits set");
-    std::println("(ones).\n");
+    std::println("The start state is all zeros (zero), 1, 2, 3, ... (iota), all bits set");
+    std::println("(ones), or the constants of Tyche's setup (tyche).\n");
 
     constexpr std::string_view longest_prng_name = "xoroshiro1024plusplus";
     constexpr std::string_view col_start = "start";
@@ -303,6 +322,8 @@ int main()
         survey<iota_start<xoshiro512starstar>>("xoshiro512starstar"),
         survey<ones_start<mrsf32>>("mrsf32"),
         survey<ones_start<mrsf64>>("mrsf64"),
+        survey<tyche_start<tyche_i_32>>("tyche_i_32"),
+        survey<tyche_start<tyche_i_64>>("tyche_i_64"),
     };
 
     print_summary(results);
