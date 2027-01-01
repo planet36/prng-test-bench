@@ -31,6 +31,8 @@ Only g++ is supported (clang++ is not).  The benchmark programs link with `-lben
 - `make long-test` runs `make short-test`, then PractRand to 512GB with random seeds
   (about 22.5 hours).  Its PractRand output goes to the `tlmax-512GB` summary file.  Start it
   only when the user asks for it.
+- `make short-test PRNGS="NAME..."` and `make long-test PRNGS="NAME..."` give only the named
+  PRNGs to PractRand.  The benchmarks still run for every PRNG.
 - `make update-short-test` / `update-long-test` do a parallel `--dry-run` that regenerates
   the `files`, `names`, and JSON results from existing `RNG_test` outputs and newer
   benchmark data.  The summary goes to `*.summary.dry-run.txt`, so `*.summary.txt` keeps the

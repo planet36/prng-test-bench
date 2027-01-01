@@ -64,6 +64,10 @@ J_LONG = 1
 TF_LONG = 2
 TLMAX_LONG = 512GB
 
+# The PRNGs that short-test and long-test give to RNG_test.  If empty, they are all tested.
+# Example: make long-test PRNGS="mrc32 mrc64"
+PRNGS ?=
+
 all: $(BINS)
 
 # The built-in recipe for the implicit rule uses $^ instead of $<
@@ -80,16 +84,23 @@ prng-%-benchmark: LDLIBS += -lbenchmark
 benchmark: $(BINS) | $(OUTPUT_DIR)
 	bash run-benchmarks.bash
 
+# Check the names in PRNGS, so that a wrong one fails before the benchmarks start.
+check-prngs: prng-dump
+	@for PRNG in $(PRNGS) ; do \
+		./prng-dump -i | grep -q -w -F -- "$$PRNG" || \
+			{ printf 'Error: PRNG not found: %s\n' "$$PRNG" 1>&2 ; exit 1 ; } ; \
+	done
+
 # This takes about 14.0 minutes.
-short-test: prng-dump benchmark | $(OUTPUT_DIR)
+short-test: prng-dump check-prngs .WAIT benchmark | $(OUTPUT_DIR)
 	bash test-prng-dump.bash -j $(J_SHORT) -f $(TF_SHORT) -m $(TLMAX_SHORT) \
-		-s default -s pattern -s random -s zero \
+		-s default -s pattern -s random -s zero $(PRNGS) \
 		&> $(OUTPUT_DIR)/prng-results.tlmax-$(TLMAX_SHORT).summary.txt
 
 # This takes about 22.5 hours (random).
 long-test: short-test | $(OUTPUT_DIR)
 	bash test-prng-dump.bash -j $(J_LONG) -f $(TF_LONG) -m $(TLMAX_LONG) \
-		-s random \
+		-s random $(PRNGS) \
 		&> $(OUTPUT_DIR)/prng-results.tlmax-$(TLMAX_LONG).summary.txt
 
 # These "update" targets are identical to their respective non-update targets,
@@ -120,7 +131,7 @@ lint:
 	-clang-tidy --quiet $(SRCS) -- $(CPPFLAGS) $(CXXFLAGS)
 
 # https://www.gnu.org/software/make/manual/make.html#Phony-Targets
-.PHONY: all benchmark short-test long-test update-short-test update-long-test clean lint
+.PHONY: all benchmark check-prngs short-test long-test update-short-test update-long-test clean lint
 
 # https://www.gnu.org/software/make/manual/html_node/Special-Targets.html#index-removing-targets-on-failure
 .DELETE_ON_ERROR:

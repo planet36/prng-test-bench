@@ -210,7 +210,12 @@ else
 
     for PRNG
     do
-        ./prng-dump -i | grep -w -F -- "$PRNG" >> "$PRNG_DUMP_INFO_FILE" || exit
+        if ! ./prng-dump -i | grep -w -F -- "$PRNG" >> "$PRNG_DUMP_INFO_FILE"
+        then
+            printf 'Error: PRNG not found: %q\n' "$PRNG" 1>&2
+            printf 'Try "%q -h" for more information.\n' "$SCRIPT_NAME" 1>&2
+            exit 1
+        fi
     done
 fi
 
