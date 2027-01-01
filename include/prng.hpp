@@ -11,6 +11,7 @@
 
 #include "aes_compress_ctr2.hpp"
 #include "aes_ctr.hpp"
+#include "ascon.hpp"
 #include "biski64.hpp"
 #include "clmulrand.hpp"
 #include "degski.hpp"
@@ -130,6 +131,8 @@ const std::map<std::string, prng_info_t> prng_name_to_info{
     CREATE_PRNG_INFO_MAP_ENTRY(aes_compress_r4_ctr2_128 ),
     CREATE_PRNG_INFO_MAP_ENTRY(aes_r4_ctr_128           ),
 #endif
+    CREATE_PRNG_INFO_MAP_ENTRY(ascon_r1_128             ),
+    CREATE_PRNG_INFO_MAP_ENTRY(ascon_sigma_mul          ),
     CREATE_PRNG_INFO_MAP_ENTRY(biski64                  ),
 #if defined(__PCLMUL__)
     CREATE_PRNG_INFO_MAP_ENTRY(clmulrand                ),

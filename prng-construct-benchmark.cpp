@@ -69,6 +69,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
     REGISTER_BENCHMARK_PRNG_CONSTRUCT(aes_compress_r4_ctr2_128 )
     REGISTER_BENCHMARK_PRNG_CONSTRUCT(aes_r4_ctr_128           )
 #endif
+    REGISTER_BENCHMARK_PRNG_CONSTRUCT(ascon_r1_128             )
+    REGISTER_BENCHMARK_PRNG_CONSTRUCT(ascon_sigma_mul          )
     REGISTER_BENCHMARK_PRNG_CONSTRUCT(biski64                  )
 #if defined(__PCLMUL__)
     REGISTER_BENCHMARK_PRNG_CONSTRUCT(clmulrand                )
