@@ -51,8 +51,8 @@ Run `make long-test` to test every PRNG to 512GB with random seeds.
 Run `make long-test PRNGS="NAME..."` to do the long test with only some PRNGs, such as ones you just added.  `make short-test` takes `PRNGS` too.
 - The benchmarks still run for every PRNG.
 - Only the named PRNGs are tested to 256MB and 512GB, which overwrites their files in the `results` folder.
-- The result lists and JSON files still cover every PRNG that has an output file.
-- The summary files of the last full run are overwritten.
+- The result lists, JSON files, and summary files still cover every PRNG that has an output file.
+- The `# Took` times in the summary files cover only the named PRNGs.
 
 Run `bash test-prng-dump.bash -m 256MB -s zero NAME...` to choose the length and the seed type, without running the benchmarks.
 - It overwrites the matching files in the `results` folder.
