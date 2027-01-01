@@ -26,10 +26,10 @@ Only g++ is supported (clang++ is not).  The benchmark programs link with `-lben
   and `prng-construct-benchmark` reports ns per construction.  The script sets `NUM_THREADS`
   to 1, and `BENCHMARK_REPS` (default 5) sets the repetitions whose median is reported.
 - `make short-test` runs `make benchmark`, then PractRand to 256MB for all four seed types
-  (about 13.7 minutes in all).  The PractRand output goes to
+  (about 14.0 minutes in all).  The PractRand output goes to
   `results/prng-results.tlmax-256MB.summary.txt`, so that part prints nothing while it runs.
 - `make long-test` runs `make short-test`, then PractRand to 512GB with random seeds
-  (about 27.7 hours).  Its PractRand output goes to the `tlmax-512GB` summary file.  Start it
+  (about 22.5 hours).  Its PractRand output goes to the `tlmax-512GB` summary file.  Start it
   only when the user asks for it.
 - `make update-short-test` / `update-long-test` do a parallel `--dry-run` that regenerates
   the `files`, `names`, and JSON results from existing `RNG_test` outputs and newer
