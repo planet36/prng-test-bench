@@ -1,5 +1,7 @@
 aes_compress_r4_ctr2_128
 aes_r4_ctr_128
+ascon_r1_128
+ascon_sigma_mul
 clmulrand
 ettinger_mixer
 gjrand

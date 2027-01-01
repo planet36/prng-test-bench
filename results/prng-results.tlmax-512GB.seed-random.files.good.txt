@@ -1,5 +1,7 @@
 RNG_test.tlmax-512GB.seed-random.prng-aes_compress_r4_ctr2_128.txt
 RNG_test.tlmax-512GB.seed-random.prng-aes_r4_ctr_128.txt
+RNG_test.tlmax-512GB.seed-random.prng-ascon_r1_128.txt
+RNG_test.tlmax-512GB.seed-random.prng-ascon_sigma_mul.txt
 RNG_test.tlmax-512GB.seed-random.prng-clmulrand.txt
 RNG_test.tlmax-512GB.seed-random.prng-ettinger_mixer.txt
 RNG_test.tlmax-512GB.seed-random.prng-gjrand.txt

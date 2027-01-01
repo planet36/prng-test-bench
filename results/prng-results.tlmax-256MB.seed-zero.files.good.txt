@@ -1,5 +1,7 @@
 RNG_test.tlmax-256MB.seed-zero.prng-aes_compress_r4_ctr2_128.txt
 RNG_test.tlmax-256MB.seed-zero.prng-aes_r4_ctr_128.txt
+RNG_test.tlmax-256MB.seed-zero.prng-ascon_r1_128.txt
+RNG_test.tlmax-256MB.seed-zero.prng-ascon_sigma_mul.txt
 RNG_test.tlmax-256MB.seed-zero.prng-biski64.txt
 RNG_test.tlmax-256MB.seed-zero.prng-clmulrand.txt
 RNG_test.tlmax-256MB.seed-zero.prng-degski32.txt
