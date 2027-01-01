@@ -82,8 +82,6 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
 
     // mine
 #if defined(__AES__)
-    REGISTER_BENCHMARK_PRNG_NEXT(aes_compress_r2_ctr2_128 )
-    REGISTER_BENCHMARK_PRNG_NEXT(aes_compress_r3_ctr2_128 )
     REGISTER_BENCHMARK_PRNG_NEXT(aes_compress_r4_ctr2_128 )
     REGISTER_BENCHMARK_PRNG_NEXT(aes_r4_ctr_128           )
 #endif
