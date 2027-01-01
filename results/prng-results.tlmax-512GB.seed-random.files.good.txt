@@ -1,8 +1,4 @@
-RNG_test.tlmax-512GB.seed-random.prng-aes_compress_r2_ctr2_128.txt
-RNG_test.tlmax-512GB.seed-random.prng-aes_compress_r3_ctr2_128.txt
 RNG_test.tlmax-512GB.seed-random.prng-aes_compress_r4_ctr2_128.txt
-RNG_test.tlmax-512GB.seed-random.prng-aes_r2_ctr_128.txt
-RNG_test.tlmax-512GB.seed-random.prng-aes_r3_ctr_128.txt
 RNG_test.tlmax-512GB.seed-random.prng-aes_r4_ctr_128.txt
 RNG_test.tlmax-512GB.seed-random.prng-clmulrand.txt
 RNG_test.tlmax-512GB.seed-random.prng-ettinger_mixer.txt

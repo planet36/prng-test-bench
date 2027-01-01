@@ -1,33 +1,9 @@
 [
   {
-    "prng_name": "aes_compress_r2_ctr2_128",
-    "test_ended_at_exp2_bytes": 39,
-    "test_ended_with_failure": false,
-    "prng_throughput_gibibytes_per_second": 51.12913403690974
-  },
-  {
-    "prng_name": "aes_compress_r3_ctr2_128",
-    "test_ended_at_exp2_bytes": 39,
-    "test_ended_with_failure": false,
-    "prng_throughput_gibibytes_per_second": 39.90359679773563
-  },
-  {
     "prng_name": "aes_compress_r4_ctr2_128",
     "test_ended_at_exp2_bytes": 39,
     "test_ended_with_failure": false,
     "prng_throughput_gibibytes_per_second": 38.19955363518153
-  },
-  {
-    "prng_name": "aes_r2_ctr_128",
-    "test_ended_at_exp2_bytes": 39,
-    "test_ended_with_failure": false,
-    "prng_throughput_gibibytes_per_second": 71.63530289187219
-  },
-  {
-    "prng_name": "aes_r3_ctr_128",
-    "test_ended_at_exp2_bytes": 39,
-    "test_ended_with_failure": false,
-    "prng_throughput_gibibytes_per_second": 52.21518939431234
   },
   {
     "prng_name": "aes_r4_ctr_128",

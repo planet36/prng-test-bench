@@ -1,8 +1,4 @@
-aes_compress_r2_ctr2_128
-aes_compress_r3_ctr2_128
 aes_compress_r4_ctr2_128
-aes_r2_ctr_128
-aes_r3_ctr_128
 aes_r4_ctr_128
 biski64
 clmulrand
